@@ -8,7 +8,7 @@ test('cleanName trims, strips control characters, keeps 20 code points', () => {
 });
 test('parseNames handles empty and broken links', () => {
   assert.deepEqual(parseNames(''), { to: '', from: '' });
-  assert.doesNotThrow(() => parseNames('#to=%E0'));
+  assert.deepEqual(parseNames('#to=%E0'), { to: '', from: '' });
 });
 test('share link round trip', () => {
   const names = { to: 'a&b=#', from: '<b>민</b>' };

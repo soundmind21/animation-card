@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta property="og:title" content="연말 인사 카드가 도착했어요">
+  <meta property="og:description" content="봉투를 톡 눌러 열어보세요">
+  <title>연말 인사 카드</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="snow" aria-hidden="true"></div>
+  <main id="stage">
+    <section class="scene">
+      <p class="to" id="envelope-to"></p>
+      <button type="button" class="envelope" id="envelope" aria-label="봉투 열기"><span class="seal">♥</span></button>
+      <p class="hint">봉투를 톡 눌러보세요</p>
+    </section>
+    <section class="scene letter" hidden>
+      <p>올 한 해도 정말 수고 많았어요.<br>쉽지 않은 날에도 여기까지 온 당신이 참 대단해요.</p>
+      <button type="button" class="hint next">톡 눌러 계속</button>
+    </section>
+    <section class="scene letter" hidden>
+      <p>늘 곁에 있어 주어 고마워요.<br>당신 덕분에 따뜻한 한 해였어요.</p>
+      <button type="button" class="hint next">톡 눌러 계속</button>
+    </section>
+    <section class="scene letter" hidden>
+      <p>새해에는 원하는 일 모두 이루고,<br>좋은 일이 가득하길 바라요.</p>
+      <button type="button" class="hint next">톡 눌러 계속</button>
+    </section>
+    <section class="scene letter" hidden>
+      <p class="from" id="from"></p>
+      <button type="button" class="primary" id="share-open">나도 보내기</button>
+      <button type="button" class="plain" id="restart">처음부터 다시 보기</button>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

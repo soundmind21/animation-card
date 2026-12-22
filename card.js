@@ -1,7 +1,7 @@
 export const MAX_NAME = 20;
 
 export function cleanName(raw) {
-  const text = String(raw ?? '').replace(/\p{Cc}/gu, '').trim();
+  const text = String(raw ?? '').replace(/[\p{Cc}\uFFFD]/gu, '').trim();
   return Array.from(text).slice(0, MAX_NAME).join('').trim();
 }
 

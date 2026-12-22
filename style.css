@@ -1,0 +1,34 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body {
+  min-height: 100dvh; overflow-x: hidden; color: #fdf6e9;
+  background: linear-gradient(#0b1533, #1d2d5c 65%, #3a4677);
+  font-family: "Gowun Batang", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+#stage { position: relative; min-height: 100dvh; display: grid; place-items: center; padding: 24px; cursor: pointer; }
+.scene { width: min(100%, 360px); display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; animation: appear .8s ease both; }
+.letter { background: #fdf6e9; color: #2b2a3d; border-radius: 16px; padding: 40px 24px; box-shadow: 0 20px 50px #0006; }
+.letter p { font-size: 1.15rem; line-height: 2; }
+.to, .from { font-size: 1.3rem; }
+button { font: inherit; cursor: pointer; }
+.envelope {
+  position: relative; width: 240px; height: 160px; border: 0; border-radius: 10px; background: #f3e3c3;
+  box-shadow: 0 18px 40px #0007; animation: float 3s ease-in-out infinite;
+}
+.envelope::before { content: ""; position: absolute; inset: 0 0 auto; height: 90px; background: #e6cd9f; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .5s; }
+.envelope.open::before { transform: scaleY(-1); }
+.seal { position: absolute; left: 50%; top: 68px; translate: -50%; width: 44px; height: 44px; line-height: 44px; border-radius: 50%; background: #b23a48; color: #fff; }
+.hint { border: 0; background: none; color: inherit; opacity: .7; font-size: .9rem; }
+.primary { border: 0; border-radius: 999px; padding: 14px 40px; background: #b23a48; color: #fff; font-size: 1.05rem; }
+.plain { border: 0; background: none; color: #5b5a70; text-decoration: underline; }
+#snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+#snow i { position: absolute; top: -10px; border-radius: 50%; background: #fff; animation: fall linear infinite; }
+@keyframes fall { to { transform: translate(30px, 105vh); } }
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes appear { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) {
+  #snow i, .scene, .envelope { animation: none; }
+  #snow i { display: none; }
+  .envelope::before { transition: none; }
+}
