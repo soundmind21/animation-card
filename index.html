@@ -35,6 +35,17 @@
       <button type="button" class="plain" id="restart">처음부터 다시 보기</button>
     </section>
   </main>
+  <dialog id="share-dialog">
+    <form id="share-form">
+      <h2>나도 보내기</h2>
+      <label>받는 사람<input name="to" maxlength="20" required autocomplete="off"></label>
+      <label>보내는 사람<input name="from" maxlength="20" required autocomplete="off"></label>
+      <button type="submit" class="primary">카드 링크 보내기</button>
+      <p id="share-status" role="status"></p>
+      <input id="share-url" readonly hidden aria-label="카드 링크">
+      <button type="button" class="plain" id="share-close">닫기</button>
+    </form>
+  </dialog>
   <script type="module" src="app.js"></script>
 </body>
 </html>

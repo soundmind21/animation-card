@@ -19,3 +19,20 @@ export function buildShareUrl(base, names) {
   const page = String(base).split('#')[0];
   return params.size ? `${page}#${params}` : page;
 }
+
+export async function shareLink(url, nav) {
+  if (nav.share) {
+    try {
+      await nav.share({ title: '연말 인사 카드가 도착했어요', url });
+      return 'shared';
+    } catch (error) {
+      if (error.name === 'AbortError') return 'cancelled';
+    }
+  }
+  try {
+    await nav.clipboard.writeText(url);
+    return 'copied';
+  } catch {
+    return 'manual';
+  }
+}
