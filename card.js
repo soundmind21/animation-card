@@ -17,7 +17,8 @@ export function buildShareUrl(base, names) {
     if (value) params.set(key, value);
   }
   const page = String(base).split('#')[0];
-  return params.size ? `${page}#${params}` : page;
+  const query = params.toString();
+  return query ? `${page}#${query}` : page;
 }
 
 export async function shareLink(url, nav) {
@@ -26,7 +27,7 @@ export async function shareLink(url, nav) {
       await nav.share({ title: '연말 인사 카드가 도착했어요', url });
       return 'shared';
     } catch (error) {
-      if (error.name === 'AbortError') return 'cancelled';
+      if (error.name === 'AbortError' || error.name === 'InvalidStateError') return 'cancelled';
     }
   }
   try {

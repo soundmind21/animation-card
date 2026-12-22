@@ -27,3 +27,18 @@ test('shareLink: share sheet, cancel, copy fallback, manual fallback', async () 
   assert.equal(await shareLink('u', { clipboard }), 'copied');
   assert.equal(await shareLink('u', {}), 'manual');
 });
+test('share link keeps names where URLSearchParams has no size', () => {
+  const original = Object.getOwnPropertyDescriptor(URLSearchParams.prototype, 'size');
+  Object.defineProperty(URLSearchParams.prototype, 'size', { configurable: true, get: () => undefined });
+  try {
+    assert.equal(buildShareUrl('https://x.test/c/', { to: 'a', from: 'b' }), 'https://x.test/c/#to=a&from=b');
+  } finally {
+    Object.defineProperty(URLSearchParams.prototype, 'size', original);
+  }
+});
+test('shareLink: a second tap while the sheet is open does not copy', async () => {
+  const copied = [];
+  const clipboard = { writeText: async (t) => { copied.push(t); } };
+  assert.equal(await shareLink('u', { share: reject('InvalidStateError'), clipboard }), 'cancelled');
+  assert.deepEqual(copied, []);
+});

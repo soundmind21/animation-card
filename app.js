@@ -69,7 +69,10 @@ form.addEventListener('submit', async (event) => {
     return;
   }
   const url = buildShareUrl(location.href, names);
-  const result = await shareLink(url, navigator);
+  const submit = form.querySelector('[type=submit]');
+  if (submit.disabled) return;
+  submit.disabled = true;
+  const result = await shareLink(url, navigator).finally(() => { submit.disabled = false; });
   status.textContent = MESSAGES[result];
   urlField.value = url;
   urlField.hidden = result !== 'manual';
