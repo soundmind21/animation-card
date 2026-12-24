@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanName, parseNames, buildShareUrl, shareLink } from '../card.js';
+import { cleanName, parseNames, buildShareUrl, shareLink } from '../snow/card.js';
 
 test('cleanName trims, strips control characters, keeps 20 code points', () => {
   assert.equal(cleanName('  지민\n '), '지민');
