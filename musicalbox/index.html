@@ -65,8 +65,8 @@ body{background:#3a0a15}
 <div class="acts" data-in="16.1"><button class="sec" id="again">다시 흔들기</button><button class="pri" id="make">나도 편지 쓰기</button></div></div></section>
 <button id="snd" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">나도 편지 쓰기</h2>
-<label class="f" for="fto">받는 사람<input type="text" id="fto" maxlength="20" placeholder="예: 지은, 김 과장님" autocomplete="off"></label>
-<label class="f" for="ffrom">보내는 사람<input type="text" id="ffrom" maxlength="10" placeholder="예: 민수" autocomplete="off"></label>
+<label class="f" for="fto">받는 사람<input type="text" id="fto" maxlength="30" placeholder="예: 지은, 김 과장님" autocomplete="off"></label>
+<label class="f" for="ffrom">보내는 사람<input type="text" id="ffrom" maxlength="30" placeholder="예: 민수" autocomplete="off"></label>
 <div class="tones" role="radiogroup" aria-label="예시 문구">
 <label><input type="radio" name="tone" id="t0" value="0" checked>모두(1)</label><label><input type="radio" name="tone" id="t4" value="4">모두(2)</label><label><input type="radio" name="tone" id="t1" value="1">친구</label><label><input type="radio" name="tone" id="t2" value="2">가족·연인</label><label><input type="radio" name="tone" id="t3" value="3">직장</label></div>
 <label class="f" for="ftxt">편지 내용 <span id="cnt"></span><textarea id="ftxt" rows="4" maxlength="90" placeholder="마음을 담아 적어보세요"></textarea></label>
@@ -109,7 +109,7 @@ const enc=t=>[...Array(t.length)].map((_,i)=>{const n=t.charCodeAt(i);return A[n
 const dec=t=>(t.match(/.../g)||[]).map(q=>String.fromCharCode([...q].reduce((n,k)=>n*62+A.indexOf(k),0))).join('');
 let card={to:'',from:'',m:0,txt:''};
 const tidy=t=>t.replace(/\r/g,'').split('\n').map(l=>l.trim()).join('\n').replace(/\n{3,}/g,'\n\n').split('\n').slice(0,5).join('\n').slice(0,90).trim();
-function readHash(){const p=location.hash.slice(1).match(/^c([0-4])-([0-9a-zA-Z]*)-([0-9a-zA-Z]*)(?:-([0-9a-zA-Z]*))?$/);if(p)card={m:+p[1],to:dec(p[2]).slice(0,20),from:dec(p[3]).slice(0,10),txt:tidy(dec(p[4]||''))};fill()}
+function readHash(){const p=location.hash.slice(1).match(/^c([0-4])-([0-9a-zA-Z]*)-([0-9a-zA-Z]*)(?:-([0-9a-zA-Z]*))?$/);if(p)card={m:+p[1],to:dec(p[2]).slice(0,30),from:dec(p[3]).slice(0,30),txt:tidy(dec(p[4]||''))};fill()}
 const addr=()=>card.to?card.to+(/님$/.test(card.to)?'께':'에게'):'소중한 당신에게';
 function fill(){document.querySelectorAll('[data-to]').forEach(e=>e.textContent=addr());$('body').textContent=card.txt||MSG[card.m];$('from').textContent=card.from?card.from+' 드림':'';}
 const dlg=$('dlg'),read=()=>({to:$('fto').value.trim(),from:$('ffrom').value.trim(),m:+document.querySelector('[name=tone]:checked').value,txt:MSG.includes(tidy($('ftxt').value))?'':tidy($('ftxt').value)});
