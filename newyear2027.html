@@ -39,7 +39,9 @@ body{background:#0a1540}
 #hello{position:fixed;inset:max(9vh,60px) 20px auto;text-align:center;pointer-events:none!important}
 #hello p{margin:0 0 6px;font-size:17px;color:#cfdcff}
 #hello h1{font:600 clamp(28px,8.2vw,42px)/1.25 var(--disp);margin:0;text-wrap:balance}
-#hint{position:fixed;inset:auto 20px max(4.5vh,26px);text-align:center;pointer-events:none!important;font-size:17px;color:#1a2a5c}
+#quick{position:fixed;left:16px;right:16px;display:flex;justify-content:center;gap:8px}
+#quick button{min-height:40px;padding:0 16px;border-radius:20px;font-size:13px;background:#fffaf480;color:#2a1a1e}
+#hint{position:fixed;left:20px;right:20px;text-align:center;pointer-events:none!important;font-size:18px;font-weight:600;color:#1a2a5c}
 #wish{position:fixed;pointer-events:none;inset:max(6.5vh,50px) 24px auto;text-align:center;color:#4a1522}
 #wish h2{font:600 clamp(26px,min(9vw,6vh),50px)/1.22 var(--disp);margin:0 0 min(2vh,16px);color:#b3231f}
 #wish .to{font-size:18px;margin:0 0 6px}
@@ -54,17 +56,18 @@ body{background:#0a1540}
 /* 아래 글자와 버튼은 캔버스에 그립니다(paint). 화면의 글자는 자리만 잡고 투명합니다 */
 .paint,.paint *{color:transparent!important}
 .paint.box{background:none!important;box-shadow:none!important}
-#hello,#hint,#wish,#btns{forced-color-adjust:none} /* Windows 고대비 모드에서도 원래 색 유지 */
+#hello,#hint,#quick,#wish,#btns{forced-color-adjust:none} /* Windows 고대비 모드에서도 원래 색 유지 */
 </style>
 <canvas id="cv" role="img" aria-label="산과 바다 위 밤하늘, 눈 덮인 언덕에 잠든 붉은 양. 누르면 불꽃이 올라갑니다"></canvas>
-<div id="hello" data-in="-1" data-out="0"><p>2026년의 마지막 밤</p><h1><span data-to>소중한 당신에게</span><br>새해를 띄웁니다</h1></div>
-<div id="hint" data-in="-1" data-out="0">밤하늘을 톡, 불꽃을 쏘아 올리세요</div>
+<div id="hello" data-in="-1" data-out="0"><p>2026년의 마무리</p><h1><span data-to>소중한 당신에게</span><br>새해인사를 전합니다</h1></div>
+<div id="hint" data-in="-1" data-out="0">밤하늘을 톡 눌러, 불꽃을 쏘아 올리세요</div>
+<div id="quick" data-in="-1" data-out="0"><button id="skip">바로 내용만 보기</button><button id="write">나도 편지 쓰기</button></div>
 <section id="wish"><p class="to" data-to data-in="13">소중한 당신에게</p><h2 data-in="13.5">새해 복 많이 받으세요</h2><p id="body" data-in="14.6"></p><p id="from" data-in="15.8"></p></section>
 <div id="btns" data-in="16.8">
 <!-- 쿠팡 파트너스: 주소를 바꾸려면 href 를 고치세요. 아래 수수료 안내 문구는 지우면 안 됩니다. -->
 <div class="acts"><button class="sec" id="again">처음부터 보기</button><button class="pri" id="make">나도 편지 쓰기</button></div>
 <a id="gift" href="https://link.coupang.com/a/jKZA23CXf2" target="_blank" rel="sponsored noopener">🎁 새해 선물 보기</a>
-<p id="ad">[선물하기] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+<p id="ad">[새해 선물 보기] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <button id="snd" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">나도 편지 쓰기</h2>
 <label class="f" for="fto">받는 사람<input type="text" id="fto" maxlength="20" placeholder="예: 지은, 김 과장님" autocomplete="off"></label>
@@ -103,7 +106,16 @@ function rig(ctx){const m=ctx.createGain(),v=verb(ctx),w=ctx.createGain(),q=ctx.
 function tone(ctx,to,f,t,d,vol,parts,bend=0){for(const [k,a,l] of parts){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(f*k*(1+bend),t);if(bend)o.frequency.exponentialRampToValueAtTime(f*k,t+.05);
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+d*l);o.connect(g);g.connect(to);o.start(t);o.stop(t+d*l+.05)}}
 const midi=n=>440*Math.pow(2,(n-69)/12);
-function play(){try{ac&&ac.close();ac=new (window.AudioContext||webkitAudioContext)();master=rig(ac);master.gain.value=muted?0:1;ac.resume();score(ac,master,ac.currentTime+.05)}catch(e){ac=null}}
+function play(song){sync=false;try{ac&&ac.close();ac=new (window.AudioContext||webkitAudioContext)();master=rig(ac);master.gain.value=muted?0:1;ac.resume();t0=ac.currentTime+.1;score(ac,master,t0,song);sync=true;stall=0}catch(e){ac=null}}
+/* 화면은 소리 시계를 따라갑니다. 처음 접속하면 소리 장치가 늦게 켜지므로, 소리가 실제로 나기 전에는 연출을 시작하지 않습니다 */
+let t0=0,sync=false,stall=0;
+// 지금 스피커로 나가고 있는 소리의 시각
+function heard(){const now=ac.currentTime,o=ac.getOutputTimestamp&&ac.getOutputTimestamp();
+ if(o&&o.contextTime>0){const h=o.contextTime+(performance.now()-o.performanceTime)/1000;if(h<=now&&h>now-.6)return h}
+ return now-Math.min(.5,ac.outputLatency||ac.baseLatency||0)}
+// 이번 프레임에 연출을 얼마나 진행할지. 소리가 3초 넘게 안 나오면(차단 등) 화면만 진행합니다
+function advance(dt){if(T<0||!sync||!ac)return dt;const d=heard()-t0-T;if(d>0){stall=0;return d}
+ stall+=dt;if(stall>3){sync=false;return dt}return 0}
 $('snd').onclick=()=>{muted=!muted;$('snd').classList.toggle('off',muted);$('snd').setAttribute('aria-label',muted?'소리 켜기':'소리 끄기');if(ac)master.gain.value=muted?0:1};
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 // 아이폰 등에서 소리가 멈춰 있으면 손을 뗄 때 다시 켭니다
@@ -125,17 +137,21 @@ function fill(){document.querySelectorAll('[data-to]').forEach(e=>e.textContent=
 const dlg=$('dlg'),read=()=>({to:$('fto').value.trim(),from:$('ffrom').value.trim(),m:+document.querySelector('[name=tone]:checked').value,txt:MSG.includes(tidy($('ftxt').value))?'':tidy($('ftxt').value)});
 const count=()=>$('cnt').textContent=$('ftxt').value.length+'/90';$('ftxt').oninput=count;
 document.querySelectorAll('[name=tone]').forEach(r=>r.onchange=()=>{$('ftxt').value=MSG[r.value];count()});
-$('make').onclick=()=>{$('fto').value=card.to;$('ffrom').value=card.from;document.querySelectorAll('[name=tone]')[card.m].checked=true;$('ftxt').value=card.txt||MSG[card.m];count();$('msgc').textContent='';$('url').hidden=true;dlg.showModal()};
+// 편지 쓰기 칸은 받은 카드와 상관없이 비어서 시작하고, 직접 쓴 내용은 창을 닫거나 미리 본 뒤에도 그대로 둡니다
+function load(v){$('fto').value=v.to;$('ffrom').value=v.from;document.querySelectorAll('[name=tone]')[v.m].checked=true;$('ftxt').value=v.txt||MSG[v.m];count()}
+$('make').onclick=()=>{$('msgc').textContent='';$('url').hidden=true;dlg.showModal()};
 $('close').onclick=()=>dlg.close();
 $('prev').onclick=()=>{card=read();fill();dlg.close();restart()};
 $('copy').onclick=async()=>{card=read();fill();const u=makeLink();$('url').value=u;$('url').hidden=false;
  try{await navigator.clipboard.writeText(u);$('msgc').textContent='링크를 복사했어요. 카카오톡 대화창에 붙여넣으세요.'}catch(e){$('url').select();$('msgc').textContent='아래 주소를 길게 눌러 복사하세요.'}};
 addEventListener('hashchange',readHash);
 function restart(){begin();T=0;play()}
+// 애니메이션이 다 흐른 뒤의 아침 화면과 편지를 바로 보여 줍니다
+function skip(){begin();plan=[];T=20;play(true);sync=false}
 let last=0,paused=false;
-function step(dt){clock+=dt;if(T>=0)T+=dt;sim(dt)}
+function step(dt){const d=advance(dt);clock+=dt;if(T>=0)T+=d;if(d>0)sim(d)}
 /* ---- 글자와 버튼 그리기: 삼성 인터넷 등의 강제 다크 모드는 화면 글자색을 바꾸지만 캔버스는 바꾸지 않습니다. 색은 위 CSS 값을 그대로 씁니다 ---- */
-const inks=new Map(),painted=[...document.querySelectorAll('#hello p,#hello h1,#hint,#wish p,#wish h2,#ad,#btns button,#gift')].map(e=>{
+const inks=new Map(),painted=[...document.querySelectorAll('#hello p,#hello h1,#hint,#wish p,#wish h2,#ad,#quick button,#btns button,#gift')].map(e=>{
  [e,...e.querySelectorAll('*')].forEach(n=>inks.set(n,getComputedStyle(n).color));
  const box=e.matches('button,a'),st=getComputedStyle(e);return{e,box,bg:box&&st.backgroundColor,r:box&&parseFloat(st.borderTopLeftRadius)}});
 // #body, #from 은 #wish p 에 들어 있고, 나중에 글자가 바뀌어도 p 의 색을 씁니다
@@ -149,7 +165,7 @@ function paint(){c.save();c.setTransform(D,0,0,D,0,0);c.textAlign='left';c.textB
   const walk=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
   for(let t;(t=walk.nextNode());){const st=getComputedStyle(t.parentElement);c.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;c.fillStyle=inks.get(t.parentElement);
    const m=c.measureText('가'),up=m.fontBoundingBoxAscent,h=up+m.fontBoundingBoxDescent;let i=0;
-   for(const ch of t.data){range.setStart(t,i);i+=ch.length;range.setEnd(t,i);if(!ch.trim())continue;const q=range.getBoundingClientRect();c.fillText(ch,q.left,q.top+(q.height-h)/2+up)}}}
+   for(const ch of t.data){range.setStart(t,i);i+=ch.length;range.setEnd(t,i);if(!ch.trim())continue;const q=range.getBoundingClientRect();const y=q.top+(q.height-h)/2+up;if(e.id==='hint'){c.strokeStyle='#fff';c.lineWidth=4;c.lineJoin='round';c.strokeText(ch,q.left,y)}c.fillText(ch,q.left,y)}}}
  c.restore()}
 function loop(n){if(!paused){step(Math.min(.05,(n-last)/1000||0));draw();ui();paint()}last=n;requestAnimationFrame(loop)}
 const LINK=location.href.split(/[?#]/)[0];
@@ -165,7 +181,9 @@ let hy=0,hill=0,ridges=[],pt={},rockets=[],parts=[],flash=[],plan=[],sheep=sheet
 const peaks=[[[-.62,250],[-.4,200],[-.2,120],[0,56],[.2,130],[.42,230],[.66,190]],[[-.7,150],[-.48,196],[-.28,110],[-.05,34],[.12,46],[.3,150],[.52,180],[.75,120]],[[-.8,120],[-.55,110],[-.36,128],[-.17,40],[0,12],[.18,30],[.4,96],[.6,140],[.85,90]],[[-.9,90],[-.6,72],[-.42,52],[-.22,14],[0,2],[.24,10],[.46,50],[.7,84],[.95,60]]];
 function layout(){const low=Math.max(0,230-H*.2);hy=H*.665-low*.6;hill=H*.845-low;const span=Math.max(W*1.05,560*s);
  ridges=peaks.map((q,k)=>{const p=new Path2D(),f=x=>{let y=0;for(const[a,h]of q){const d=(x-a)/(.15+.02*(k%2));y+=h*Math.exp(-d*d*1.4)*1.0}y=Math.max(y,0);return y*.8+(Math.sin(x*38+k*9)*5+Math.sin(x*83+k)*2.6)*Math.min(1,y/60)};p.moveTo(-20,hy+6);for(let x=-20;x<=W+20;x+=4)p.lineTo(x,hy+2-f((x-W/2)/span)*s*1.12);p.lineTo(W+20,hy+6);p.closePath();return p});
- pt={}}
+ place();pt={}}
+// 안내 문구는 양 발 바로 아래, 버튼은 그 아래
+function place(){const h=$('hint');h.style.top=hill+16*s+10+'px';$('quick').style.top=h.offsetTop+h.offsetHeight+18+'px'}
 function dots(txt,w){const id=txt+W+H;if(pt[id])return pt[id];const f=sheet(900,340),g=f.getContext('2d',{willReadFrequently:true});g.font="400 300px 'Jua','Apple SD Gothic Neo',sans-serif";g.textAlign='center';g.textBaseline='middle';g.fillText(txt,450,175);const tw=g.measureText(txt).width,d=g.getImageData(0,0,900,340).data,o=[],st=txt.length>1?11.5:12,k=w/tw;for(let y=0;y<340;y+=st)for(let x=(y/st%2)*st/2;x<900;x+=st)if(d[((y|0)*900+(x|0))*4+3]>120)o.push([(x-450)*k,(y-170)*k]);return pt[id]=o}
 function rocket(x,y,dur,o){rockets.push({x0:x+rnd(-26,26)*s,x,y,y0:hy+4,t:0,dur,...o})}
 const pal=[['#ffb52e','#ffe08a'],['#ff4636','#ffb347'],['#35b4ff','#a8ecff'],['#ff5fa2','#ffc2dc'],['#3fe08c','#d8ffb0'],['#ff9a1f','#ff4a3a']];
@@ -174,7 +192,7 @@ function burst(r){const {x,y}=r;flash.push({x,y,l:1,c:r.c[0],r:(r.txt?420:300)*s
 function begin(){rockets=[];parts=[];flash=[];hop=hopV=0;const cx=W/2,cy=H*.29,bw=Math.min(W*.86,520*s*(wide?1.3:1.1));
  plan=[[.15,cx,cy,.85,{txt:'3',w:190*s,hold:.75,c:pal[1]}],[1.45,cx,cy,.85,{txt:'2',w:190*s,hold:.75,c:pal[2]}],[2.75,cx,cy,.85,{txt:'1',w:120*s,hold:.75,c:pal[4]}],[4.05,cx,cy,1,{txt:'2027',w:bw,hold:3.1,c:pal[0]}]];
  const e=Math.min(W*.42,360*s);[[5,-.8,.17,1],[5.25,.85,.2,2],[5.8,-.55,.43,3],[6.1,.6,.45,0],[6.6,0,.12,5],[6.9,-.95,.36,4],[7.15,.95,.34,1],[7.5,-.35,.14,2],[7.7,.4,.15,3]].forEach(([t,a,y,p],i)=>plan.push([t-.7,cx+a*e,H*y,.7,{c:pal[p],ring:i%4==2,v:rnd(330,500),n:120}]))}
-function sim(dt){if(T>=0)plan=plan.filter(q=>{if(T>=q[0]){rocket(q[1],q[2],q[3],q[4]);return false}return true});
+function sim(dt){if(T>=0)plan=plan.filter(q=>{if(T>=q[0]){rocket(q[1],q[2],q[3],q[4]);rockets[rockets.length-1].t=T-q[0]-dt;return false}return true});
  rockets=rockets.filter(r=>{r.t+=dt;if(r.t>=r.dur){burst(r);return false}return true});
  for(const p of parts){p.a+=dt;p.l-=dt;p.px=p.x;p.py=p.y;if(p.m&&p.l>0){const k=1-Math.exp(-dt*6.5*p.k);p.x+=(p.tx-p.x)*k;p.y+=(p.ty-p.y)*k}else if(p.m){p.m=0;p.fall=1;p.vx=rnd(-14,14)*s;p.vy=rnd(-10,20)*s;p.l=rnd(.8,1.9)}else{const d=Math.exp(-dt*(p.fall?.6:1.9));p.vx*=d;p.vy=p.vy*d+(p.fall?90:62)*s*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}}
  parts=parts.filter(p=>p.l>0);for(const f of flash)f.l-=dt*1.5;flash=flash.filter(f=>f.l>0);
@@ -254,18 +272,19 @@ function draw(){const t=Math.max(T,0);dn=T<0?0:seg(t,8.1,12.6);const cx=W/2,day=
   spark(c,p.c,p.x,p.y,11*mn*p.z,al);c.globalAlpha=al;c.fillStyle=p.a<.25?'#fff8e8':mix(p.c,'#ffffff',.45);const d=1.25*mn*p.z;c.fillRect(p.x-d,p.y-d,d*2,d*2)}
  c.globalCompositeOperation='source-over';c.fillStyle='#fff';for(const f of snow){const y=((f.y+clock*.028*(1+f.z))%1.05)*H,x=((f.x+Math.sin(clock*.5+f.p)*.02+1)%1)*W;c.globalAlpha=.75*f.z;c.beginPath();c.arc(x,y,(1+f.z*2)*Math.max(.7,s),0,TAU);c.fill()}c.globalAlpha=1}
 /* 올드 랭 사인 (전래 선율) + 불꽃 소리 */
-function score(x,to,t0){const pl=[[1,1,1],[2,.45,.6],[3,.2,.4],[4,.1,.25]],nb=x.createBuffer(1,x.sampleRate*1.5|0,x.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1);
+function score(x,to,t0,song){const pl=[[1,1,1],[2,.45,.6],[3,.2,.4],[4,.1,.25]],nb=x.createBuffer(1,x.sampleRate*1.5|0,x.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1);
  const noise=(t,len,v,f0,f1,ty)=>{const q=x.createBufferSource(),f=x.createBiquadFilter(),g=x.createGain();q.buffer=nb;f.type=ty;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(ty=='bandpass'?len*.7:.012));g.gain.exponentialRampToValueAtTime(.0001,t+len);q.connect(f);f.connect(g);g.connect(to);q.start(t);q.stop(t+len)};
- const boom=(t,v)=>{noise(t,1.3,v,900,70,'lowpass');const o=x.createOscillator(),g=x.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(38,t+.4);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g);g.connect(to);o.start(t);o.stop(t+.65);for(let i=0;i<9;i++)noise(t+.35+Math.random()*.8,.05,v*.16,5200,3000,'highpass')};
- [.15,1.45,2.75].forEach((q,i)=>{noise(t0+q,.85,.05,700,2600,'bandpass');boom(t0+q+.85,.42);tone(x,to,midi(65+[0,2,4][i]),t0+q+.85,1.4,.2,pl,.02)});noise(t0+4.05,1,.07,600,3200,'bandpass');boom(t0+5.05,.62);[53,60,65,69,72,77].forEach((m,i)=>tone(x,to,midi(m),t0+5.05+i*.045,3,.13,pl));
- [5,5.25,5.8,6.1,6.6,6.9,7.15,7.5,7.7].forEach(q=>boom(t0+q,.04));
- const N={C:60,D:62,F:65,G:67,A:69,c:72,d:74},b=.52,m='C2 F3 F1 F2 A2 G3 F1 G2 A2 F3 F1 A2 c2 d6 d2 c3 A1 A2 F2 G3 F1 G2 A2 F3 D1 D2 C2 F6 d2 c3 A1 A2 F2 G3 F1 G2 d2 c3 A1 A2 c2 d6 d2 c3 A1 A2 F2 G3 F1 G2 A2 F3 D1 D2 C2 F8'.split(' ');let p=t0+5.5;const st=p+b;for(const q of m){tone(x,to,midi(N[q[0]]+12),p,1.9,.19,pl,.012);p+=+q[1]*b/2}
+ const boom=(t,v)=>{noise(t,1.3,v,900,70,'lowpass');const o=x.createOscillator(),g=x.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(38,t+.4);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g);g.connect(to);o.start(t);o.stop(t+.65)};
+ if(!song){[.15,1.45,2.75].forEach((q,i)=>{noise(t0+q,.85,.05,700,2600,'bandpass');boom(t0+q+.85,.42);tone(x,to,midi(65+[0,2,4][i]),t0+q+.85,1.4,.2,pl,.02)});noise(t0+4.05,1,.07,600,3200,'bandpass');boom(t0+5.05,.62);[53,60,65,69,72,77].forEach((m,i)=>tone(x,to,midi(m),t0+5.05+i*.045,3,.13,pl));
+ [5,5.25,5.8,6.1,6.6,6.9,7.15,7.5,7.7].forEach(q=>boom(t0+q,.04))}
+ const N={C:60,D:62,F:65,G:67,A:69,c:72,d:74},b=.52,m='C2 F3 F1 F2 A2 G3 F1 G2 A2 F3 F1 A2 c2 d6 d2 c3 A1 A2 F2 G3 F1 G2 A2 F3 D1 D2 C2 F6 d2 c3 A1 A2 F2 G3 F1 G2 d2 c3 A1 A2 c2 d6 d2 c3 A1 A2 F2 G3 F1 G2 A2 F3 D1 D2 C2 F8'.split(' ');let p=t0+(song?0:5.5);const st=p+b;for(const q of m){tone(x,to,midi(N[q[0]]+12),p,1.9,.19,pl,.012);p+=+q[1]*b/2}
  const ch={F:[41,48,57,60],C:[36,43,52,58],B:[46,50,53,58],D:[38,45,53,57]};'F C F B F C B F F C F B F C B F'.split(' ').forEach((k,i)=>[0,1,2,3].forEach(j=>tone(x,to,midi(ch[k][[0,2,3,2][j]]+(j?12:12)),st+(i*4+j)*b,1.6,j?.06:.11,pl)))}
 let lastTap=0;
 cv.addEventListener('click',e=>{if(T<0)return restart();if(T<8||parts.length>900)return;const x=e.clientX,y=Math.min(e.clientY,hy-60*s);rocket(x,y,.55,{c:pal[rnd(6)|0],v:330,n:90});if(hop===0)hopV=170});
+$('skip').onclick=skip;$('write').onclick=()=>$('make').onclick();
 $('again').onclick=()=>{begin();T=-1;if(ac){ac.close();ac=null}};
-addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&T<0&&!dlg.open)restart()});
-readHash();addEventListener('resize',resize);resize();begin();document.fonts&&document.fonts.load("300px 'Jua'",'2027').then(()=>{pt={}});requestAnimationFrame(loop);
+addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&T<0&&!dlg.open&&!e.target.closest('button'))restart()});
+load(card);readHash();addEventListener('resize',resize);resize();begin();document.fonts&&document.fonts.load("300px 'Jua'",'2027').then(()=>{pt={}});document.fonts&&document.fonts.ready.then(place);requestAnimationFrame(loop);
 /* 바로 공유하기: 휴대폰 공유창을 열고, 지원하지 않으면 링크를 복사 */
 {const bt=document.createElement('button');bt.id='share';bt.className='pri';bt.textContent='바로 공유하기';bt.style.cssText='width:100%;margin-bottom:8px';
 dlg.querySelector('.acts').before(bt);$('copy').className='sec';
@@ -278,10 +297,10 @@ function channels(){const u=makeLink(),t=(card.from?card.from+'님이 ':'')+'새
  item('문자로 보내기','sms:'+(/iPhone|iPad/.test(ua)?'&':'?')+'body='+e(t+' '+u));
  ch.hidden=false;ch.scrollIntoView({block:'nearest'})}
 dlg.addEventListener('close',()=>ch.hidden=true);
-if(new URLSearchParams(location.search).has('share')){$('make').onclick();$('msgc').textContent='바로 공유하기를 누르고 보낼 앱을 고르세요.'}
+if(new URLSearchParams(location.search).has('share')){load(card);$('make').onclick();$('msgc').textContent='바로 공유하기를 누르고 보낼 앱을 고르세요.'}
 bt.onclick=async()=>{card=read();fill();if(!navigator.share)return channels();
  try{await navigator.share({title:'2027 새해 카드',text:(card.from?card.from+'님이 ':'')+'새해 카드를 보냈어요',url:makeLink()})}catch(e){if(e.name!=='AbortError')channels()}}}
 
-window.film={pause(){paused=true},go(){begin();T=0},step,draw(){draw();ui();paint()},score,rig,set(o){card=o;fill()},t:()=>T};
+window.film={pause(){paused=true},go(){begin();T=0;sync=false},step,draw(){draw();ui();paint()},score,rig,set(o){card=o;fill()},t:()=>T};
 }
 </script></body></html>
