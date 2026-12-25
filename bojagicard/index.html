@@ -80,7 +80,7 @@ h1,h2{font-family:Jua,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font-w
    <g class="ear l"><path d="M202 152C176 96 112 34 62 44C26 54 48 118 104 138C140 152 176 156 202 152Z" fill="url(#earg)"/><path d="M202 152C160 116 110 84 72 72M198 152C160 138 120 122 92 116" fill="none" style="stroke:var(--e3)" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M62 44C84 42 120 62 152 94C122 78 84 66 52 74C48 58 50 48 62 44Z" style="fill:var(--e4)"/></g>
    <g class="ear r"><path d="M198 152C224 90 280 22 334 36C372 48 350 116 294 138C258 152 224 156 198 152Z" style="fill:var(--e5)"/><path d="M198 152C240 112 288 78 326 66M202 152C240 138 280 122 308 114" fill="none" style="stroke:var(--e3)" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M334 36C312 34 276 56 246 90C276 72 314 58 346 66C350 50 346 40 334 36Z" style="fill:var(--e4)"/></g>
    <g id="core"><path d="M164 150C162 120 184 110 202 112C226 112 240 126 236 152C232 176 212 182 196 180C176 178 165 168 164 150Z" style="fill:var(--k1)"/><path d="M176 158C184 134 208 126 230 136M182 172C194 152 214 146 234 154" fill="none" style="stroke:var(--k2)" stroke-width="4" stroke-linecap="round"/><path d="M172 138C176 124 188 118 200 118" fill="none" style="stroke:var(--k3)" stroke-width="4" stroke-linecap="round"/></g>
-   <g id="tag"><path d="M226 158Q246 160 262 184" fill="none" stroke="#f4e3c0" stroke-width="3"/><g transform="rotate(9 262 184)"><path d="M214 206L262 180L310 206V272H214Z" fill="#4a0720" opacity=".3" transform="translate(5 6)"/><path d="M214 206L262 180L310 206V272H214Z" fill="#fffaf0"/><circle cx="262" cy="194" r="5" fill="#8f1730"/><text id="tagname" x="262" y="240" text-anchor="middle" font-family="Jua,sans-serif" font-size="27" fill="#33202a">지은</text><text x="262" y="262" text-anchor="middle" font-family="Gowun Dodum,sans-serif" font-size="15" fill="#33202a">님께</text></g></g>
+   <g id="tag"><path d="M226 158Q246 160 262 184" fill="none" stroke="#f4e3c0" stroke-width="3"/><g transform="rotate(9 262 184)"><path d="M214 206L262 180L310 206V272H214Z" fill="#4a0720" opacity=".3" transform="translate(5 6)"/><path d="M214 206L262 180L310 206V272H214Z" fill="#fffaf0"/><circle cx="262" cy="194" r="5" fill="#8f1730"/><text id="tagname" x="262" y="240" text-anchor="middle" font-family="Jua,sans-serif" font-size="27" fill="#33202a">지은</text><text id="tagsub" x="262" y="262" text-anchor="middle" font-family="Gowun Dodum,sans-serif" font-size="15" fill="#33202a">님께</text></g></g>
   </g>
  </svg></button>
  <p>매듭을 톡 눌러 풀어 보세요</p>
@@ -125,7 +125,7 @@ h1,h2{font-family:Jua,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font-w
 #letter.show{transform:translate(-50%,0);visibility:visible;transition:transform .9s cubic-bezier(.2,.9,.25,1)}
 #letter::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:var(--jogak) center/170px}
 #letter .hand{font:400 29px/1.32 "Nanum Pen Script","Apple SD Gothic Neo",cursive;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
-#lfrom{text-align:right;margin:10px 0 18px!important}
+#lfrom{text-align:right;margin:10px 0 18px!important;min-height:1.32em}
 #ltext{margin:8px 0!important;min-height:2.6em}
 #letter .row{display:flex;justify-content:center;flex-wrap:wrap}
 #gwrap{margin-top:18px;text-align:center;font-size:13px;line-height:1.5}
@@ -223,7 +223,7 @@ let card={t:'x',to:'지은',msg:TEXT.x[0],from:'민수'};
 
 /* 링크에 카드 내용을 담는다: 영문·숫자·하이픈만 사용 */
 const enc=c=>{const s=[c.t,c.to,c.from,c.msg].join('\u0001');let b='';for(let i=0;i<s.length;i++){const n=s.charCodeAt(i);b+=String.fromCharCode(n>>8,n&255)}return 'card-'+btoa(b).replace(/=/g,'').replace(/\+/g,'-0').replace(/\//g,'-1')};
-const dec=h=>{try{if(!h.startsWith('card-'))return null;const b=atob(h.slice(5).replace(/-0/g,'+').replace(/-1/g,'/'));let s='';for(let i=0;i+1<b.length;i+=2)s+=String.fromCharCode(b.charCodeAt(i)<<8|b.charCodeAt(i+1));const p=s.split('\u0001');return p.length===4?{t:p[0]==='n'?'n':'x',to:p[1].slice(0,8)||'친구',from:p[2].slice(0,12),msg:p[3].slice(0,140)}:null}catch(e){return null}};
+const dec=h=>{try{if(!h.startsWith('card-'))return null;const b=atob(h.slice(5).replace(/-0/g,'+').replace(/-1/g,'/'));let s='';for(let i=0;i+1<b.length;i+=2)s+=String.fromCharCode(b.charCodeAt(i)<<8|b.charCodeAt(i+1));const p=s.split('\u0001');return p.length===4?{t:p[0]==='n'?'n':'x',to:p[1].slice(0,8),from:p[2].slice(0,12),msg:p[3].slice(0,140)}:null}catch(e){return null}};
 
 /* [7] 보자기 무늬: x는 크리스마스, n은 새해. 색 목록을 바꾸면 천 조각 색이 달라집니다 */
 const PAL={x:['#c8202f','#1f7a4d','#fff4e3','#e2495a','#12603f','#f9c3bd','#93c9a4','#d42a3a'],n:['#ff7a4d','#ffb23e','#ffdf94','#e8443f','#ff9f86','#fff1d3','#f58a94','#7f93d2']};
@@ -274,7 +274,7 @@ const dot=(c,r)=>{const o=document.createElement('canvas');o.width=o.height=32;c
 const glow=[dot('#ffe28a',.35),dot('#ffffff',.3),dot('#ffb3a8',.35),dot('#a9efe0',.35)],flake=dot('#ffffff',.6);
 const size=()=>{D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;snow=[...Array(Math.min(130,W/5|0))].map(()=>({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*4,p:Math.random()*7}));if(name.length)spell(true)};
 function spell(now){
- const o=document.createElement('canvas'),k=o.getContext('2d',{willReadFrequently:true}),bx=Math.min(W,900),bh=Math.max(90,Math.min(170,W*.27)),txt=card.to;
+ const o=document.createElement('canvas'),k=o.getContext('2d',{willReadFrequently:true}),bx=Math.min(W,900),bh=Math.max(90,Math.min(170,W*.27)),txt=who();
  o.width=bx;o.height=bh;let f=bh*.86;k.font=`${f}px Jua,"Noto Sans CJK KR",sans-serif`;const m=k.measureText(txt).width;if(m>bx*.88)f*=bx*.88/m;
  k.font=`${f}px Jua,"Noto Sans CJK KR",sans-serif`;k.textAlign='center';k.textBaseline='middle';k.fillText(txt,bx/2,bh/2);
  const d=k.getImageData(0,0,o.width,o.height).data,st=Math.max(2.6,f/23),p=[];
@@ -305,11 +305,13 @@ const audio=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();
 
 /* 진행 */
 let q=[];const later=(f,ms)=>q.push(setTimeout(f,still?0:ms));
-const nameTag=v=>{const n=$('tagname');n.textContent=v;n.setAttribute('font-size',Math.min(27,84/v.length))};
-const fill=()=>{skin(card.t);nameTag(card.to);$('hello').textContent=`${card.to} 님께 보자기 선물이 도착했어요`;$('world').className=card.t==='n'?'ny':'';$('wish').textContent=WISH[card.t];$('lto').textContent=`${card.to}에게`;if(card.t&&/니다/.test(card.msg))$('lto').textContent=`${card.to} 님께`;$('lfrom').textContent=card.from?`${card.from} 보냄`:'';$('ltext').textContent=card.msg};
+/* 받는 분 이름이 비어 있으면 '소중한 당신'으로 부른다 */
+const who=()=>card.to||'소중한 당신';
+const nameTag=v=>{$('tagsub').textContent=v?'님께':'당신께';v=v||'소중한';const n=$('tagname');n.textContent=v;n.setAttribute('font-size',Math.min(27,84/v.length))};
+const fill=()=>{skin(card.t);nameTag(card.to);$('hello').textContent=`${card.to?card.to+' 님께':'당신께'} 보자기 선물이 도착했어요`;$('world').className=card.t==='n'?'ny':'';$('wish').textContent=WISH[card.t];$('lto').textContent=`${who()}에게`;if(card.t&&/니다/.test(card.msg))$('lto').textContent=card.to?`${card.to} 님께`:`${who()}께`;$('lfrom').textContent=card.from?`${card.from} 보냄`:'';$('ltext').textContent=card.msg};
 const reset=()=>{q.forEach(clearTimeout);q=[];clearTimeout(tm);open=false;run=0;ni=0;name=[];spark=[];fill();$('gift').hidden=false;$('gift').classList.remove('pull');flaps.className='';$('letter').classList.remove('show');$('maker').hidden=true;$('world').inert=true;document.querySelectorAll('.house').forEach(h=>h.classList.remove('on'))};
 $('knot').onclick=()=>{if(open)return;open=true;audio();[0,4,7,12].forEach((m,i)=>setTimeout(()=>ping(m,.09),i*90));$('gift').classList.add('pull');
- document.fonts?.load?.('80px Jua',card.to).catch(()=>{});
+ document.fonts?.load?.('80px Jua',who()).catch(()=>{});
  later(()=>{flaps.className='in'},480);
  later(()=>{$('gift').hidden=true;flaps.classList.add('go');$('world').inert=false;size();run=1;t0=performance.now();if(!still)requestAnimationFrame(frame);tune()},1050);
  later(()=>$('world').classList.add('up'),1300);
@@ -333,16 +335,16 @@ const theme=()=>$('t-n').checked?'n':'x';
 const draft={x:TEXT.x[0],n:TEXT.n[0]}; /* 풍경마다 편지를 따로 기억한다 */
 const tones=document.querySelectorAll('.tone button');
 const mark=()=>{const t=theme(),v=$('msg').value,i=TEXT[t].indexOf(v);tones.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
-const show=()=>{const t=theme();skin(t);$('msg').value=draft[t];nameTag($('to').value.trim()||'친구');mark()};
-const read=()=>({t:theme(),to:$('to').value.trim()||'친구',from:$('from').value.trim(),msg:$('msg').value.trim()||TEXT[theme()][0]});
+const show=()=>{const t=theme();skin(t);$('msg').value=draft[t];nameTag($('to').value.trim());mark()};
+const read=()=>({t:theme(),to:$('to').value.trim(),from:$('from').value.trim(),msg:$('msg').value.trim()||TEXT[theme()][0]});
 const make=()=>{const t=card.t;reset();$('gift').hidden=true;$('maker').hidden=false;$('maker').scrollTop=0;$(t==='n'?'t-n':'t-x').checked=true;show()};
 $('make0').onclick=$('make1').onclick=make;
 $('msg').oninput=()=>{draft[theme()]=$('msg').value;mark()};
-$('to').oninput=()=>nameTag($('to').value.trim()||'친구');
+$('to').oninput=()=>nameTag($('to').value.trim());
 tones.forEach(b=>b.onclick=()=>{draft[theme()]=TEXT[theme()][+b.dataset.k];show()});
 for(const e of[$('t-x'),$('t-n')])e.onchange=show;
 $('prev').onclick=()=>{card=read();reset()};
-$('f').onsubmit=async e=>{e.preventDefault();if(!$('to').value.trim()){$('say').textContent='받는 분 이름을 적어 주세요.';$('to').focus();return}
+$('f').onsubmit=async e=>{e.preventDefault();
  const u=location.href.split('#')[0]+'#'+enc(read());$('out').value=u;$('out').hidden=false;
  try{await navigator.clipboard.writeText(u);$('say').textContent='링크를 복사했어요. 카카오톡에 붙여 넣어 보내세요.'}catch(x){$('out').focus();$('out').select();$('say').textContent='아래 링크를 길게 눌러 복사해 주세요.'}};
 const boot=()=>{const c=dec(location.hash.slice(1));if(c)card=c;reset()};
