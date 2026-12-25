@@ -128,9 +128,11 @@ h1,h2{font-family:Jua,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font-w
 #lfrom{text-align:right;margin:10px 0 18px!important}
 #ltext{margin:8px 0!important;min-height:2.6em}
 #letter .row{display:flex;justify-content:center;flex-wrap:wrap}
-#gwrap{margin-top:14px;text-align:center;font-size:13px}
-#gwrap a{display:inline-block;padding:10px;color:var(--indigo);font-size:16px}
-#gwrap span{display:block}
+#gwrap{margin-top:18px;text-align:center;font-size:13px;line-height:1.5}
+#gwrap a{display:block;min-height:54px;padding:14px 18px;border-radius:14px;background:linear-gradient(90deg,#ffd872,var(--gold));box-shadow:0 4px 0 #c98a1c;color:var(--ink);font:400 20px/26px Jua,sans-serif;text-decoration:none}
+#gwrap a:active{transform:translateY(3px);box-shadow:0 1px 0 #c98a1c}
+#gwrap i{font-style:normal}
+#gwrap span{display:block;margin-top:10px;opacity:.75}
 @media(min-width:760px) and (min-height:620px){#letter{bottom:28px;border-radius:22px;max-height:60%}#letter:not(.show){transform:translate(-50%,120%)}}
 </style>
 <div id="world">
@@ -164,7 +166,7 @@ h1,h2{font-family:Jua,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font-w
  <section id="letter" aria-label="편지">
   <p class="hand" id="lto"></p><p class="hand" id="ltext"></p><p class="hand" id="lfrom"></p>
   <button class="btn" id="make1">나도 카드 만들기</button>
-  <div id="gwrap" hidden><a id="glink" target="_blank" rel="noopener sponsored">2만 원대 선물 보기</a><span>쿠팡 파트너스 활동의 일환으로 수수료를 제공받습니다.</span></div>
+  <div id="gwrap" hidden><a id="glink" target="_blank" rel="noopener sponsored"><i aria-hidden="true">🎁</i> 새해 선물 보기</a><span>[새해 선물 보기] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></div>
   <div class="row"><button class="txt" id="look">편지 접고 풍경 보기</button></div>
  </section>
 </div>
@@ -200,7 +202,7 @@ fieldset{border:0;margin:0;padding:0}
  <h2>누구에게 보낼까요?</h2>
  <fieldset><legend>카드 풍경</legend><div class="seg"><label for="t-x"><input type="radio" name="t" id="t-x" value="x" checked>크리스마스 밤</label><label for="t-n"><input type="radio" name="t" id="t-n" value="n">새해 해돋이</label></div></fieldset>
  <div><label for="to">받는 분 이름</label><input id="to" maxlength="8" placeholder="지은"></div>
- <div><label for="msg">편지<small id="mk">크리스마스 예시 문구예요</small></label><textarea id="msg" maxlength="140"></textarea>
+ <div><label for="msg">편지<small>메시지 고르기 (골라서 고쳐 쓸 수 있어요)</small></label><textarea id="msg" maxlength="140"></textarea>
  <div class="tone"><button type="button" data-k="0">다정하게</button><button type="button" data-k="1">재밌게</button><button type="button" data-k="2">정중하게</button></div></div>
  <div><label for="from">보내는 사람</label><input id="from" maxlength="12" placeholder="민수"></div>
  <div id="two"><button class="btn" type="submit">카드 링크 복사</button><p id="say" role="status"></p><input id="out" readonly aria-label="카드 링크" hidden><button class="txt" type="button" id="prev">먼저 열어 보기</button></div>
@@ -209,11 +211,11 @@ fieldset{border:0;margin:0;padding:0}
 <script>
 {
 /* [3] 쿠팡 파트너스 주소를 GIFT에 넣으면 편지 아래에 선물 버튼과 대가성 문구가 함께 나타납니다. */
-const GIFT='';
+const GIFT='https://link.coupang.com/a/jK3Ozugkwu';
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* [4] 편지 예시: x는 크리스마스, n은 새해. 순서는 다정하게, 재밌게, 정중하게 */
-const TEXT={x:['올해도 네 덕분에 많이 웃었어. 따뜻한 거 먹고, 푹 쉬고, 좋은 사람들이랑 포근한 크리스마스 보내!','산타가 네 주소를 못 찾겠대서 내가 대신 왔어. 선물은 이 양이야. 밥은 안 줘도 돼. 메리 크리스마스!','한 해 동안 베풀어 주신 마음에 깊이 감사드립니다. 사랑하는 분들과 따뜻하고 평안한 성탄 보내시기 바랍니다.'],
-n:['새해 첫 해가 떴어! 올해는 웃을 일만 가득하고, 아프지 말고, 하고 싶은 거 다 이루자. 새해 복 많이 받아!','2027년은 양의 해! 걱정은 양이 다 뜯어 먹을 테니 너는 복만 챙겨. 새해 복 많이 받아라 메에~','지난 한 해 보내 주신 성원에 감사드립니다. 새해에도 건강하시고 뜻하시는 일 모두 이루시길 기원합니다.']};
+const TEXT={x:['올 한해 고생 많으셨어요~ 따뜻한 거 먹고, 푹 쉬고, 좋은 사람들이랑 포근한 크리스마스 보내세요!','산타가 당신 주소를 못 찾겠대서 내가 대신 왔어요. 선물은 바로 나에요~ 메리 크리스마스!','한 해 동안 베풀어 주신 마음에 깊이 감사드립니다. 사랑하는 분들과 따뜻하고 평안한 성탄 보내시기 바랍니다.'],
+n:['2027년에는 웃을 일만 가득하고, 아프지 말고, 하고 싶은 거 다 이루기를 바래요. 새해 복 많이 받아요!','2027년은 양의 해! 걱정은 양이 다 뜯어 먹을 테니 너는 복만 챙겨. 새해 복 많이 받아라 메에~','지난 한 해, 참 감사했습니다. 새해에도 건강하시고 뜻하시는 일 모두 이루시길 기원합니다.\n새해 복 많이 받으세요!']};
 /* [5] 하늘에 뜨는 인사말 */
 const WISH={x:'메리 크리스마스',n:'새해 복 많이 받으세요'};
 /* [6] 예시 카드: t는 풍경(x 또는 n), to 받는 분, msg 편지, from 보내는 사람 */
@@ -330,7 +332,7 @@ if(/^https:\/\//.test(GIFT)){$('glink').href=GIFT;$('gwrap').hidden=false}
 const theme=()=>$('t-n').checked?'n':'x';
 const draft={x:TEXT.x[0],n:TEXT.n[0]}; /* 풍경마다 편지를 따로 기억한다 */
 const tones=document.querySelectorAll('.tone button');
-const mark=()=>{const t=theme(),v=$('msg').value,i=TEXT[t].indexOf(v);tones.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('mk').textContent=i<0?'':(t==='n'?'새해':'크리스마스')+' 예시 문구예요'};
+const mark=()=>{const t=theme(),v=$('msg').value,i=TEXT[t].indexOf(v);tones.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 const show=()=>{const t=theme();skin(t);$('msg').value=draft[t];nameTag($('to').value.trim()||'친구');mark()};
 const read=()=>({t:theme(),to:$('to').value.trim()||'친구',from:$('from').value.trim(),msg:$('msg').value.trim()||TEXT[theme()][0]});
 const make=()=>{const t=card.t;reset();$('gift').hidden=true;$('maker').hidden=false;$('maker').scrollTop=0;$(t==='n'?'t-n':'t-x').checked=true;show()};
