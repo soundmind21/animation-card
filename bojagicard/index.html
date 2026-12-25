@@ -64,7 +64,7 @@ h1,h2{font-family:Jua,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font-w
 #make0{color:var(--ink)}
 </style>
 <main id="gift">
- <h1 id="hello">지은 님께 보자기 선물이 도착했어요</h1>
+ <h1 id="hello">당신께 보자기 선물이 도착했어요</h1>
  <button id="knot" aria-label="매듭을 풀어 선물 열기">
  <svg viewBox="0 0 400 390" aria-hidden="true">
   <ellipse cx="214" cy="362" rx="170" ry="17" style="fill:var(--shade)" opacity=".22"/>
@@ -80,7 +80,7 @@ h1,h2{font-family:Jua,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;font-w
    <g class="ear l"><path d="M202 152C176 96 112 34 62 44C26 54 48 118 104 138C140 152 176 156 202 152Z" fill="url(#earg)"/><path d="M202 152C160 116 110 84 72 72M198 152C160 138 120 122 92 116" fill="none" style="stroke:var(--e3)" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M62 44C84 42 120 62 152 94C122 78 84 66 52 74C48 58 50 48 62 44Z" style="fill:var(--e4)"/></g>
    <g class="ear r"><path d="M198 152C224 90 280 22 334 36C372 48 350 116 294 138C258 152 224 156 198 152Z" style="fill:var(--e5)"/><path d="M198 152C240 112 288 78 326 66M202 152C240 138 280 122 308 114" fill="none" style="stroke:var(--e3)" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M334 36C312 34 276 56 246 90C276 72 314 58 346 66C350 50 346 40 334 36Z" style="fill:var(--e4)"/></g>
    <g id="core"><path d="M164 150C162 120 184 110 202 112C226 112 240 126 236 152C232 176 212 182 196 180C176 178 165 168 164 150Z" style="fill:var(--k1)"/><path d="M176 158C184 134 208 126 230 136M182 172C194 152 214 146 234 154" fill="none" style="stroke:var(--k2)" stroke-width="4" stroke-linecap="round"/><path d="M172 138C176 124 188 118 200 118" fill="none" style="stroke:var(--k3)" stroke-width="4" stroke-linecap="round"/></g>
-   <g id="tag"><path d="M226 158Q246 160 262 184" fill="none" stroke="#f4e3c0" stroke-width="3"/><g transform="rotate(9 262 184)"><path d="M214 206L262 180L310 206V272H214Z" fill="#4a0720" opacity=".3" transform="translate(5 6)"/><path d="M214 206L262 180L310 206V272H214Z" fill="#fffaf0"/><circle cx="262" cy="194" r="5" fill="#8f1730"/><text id="tagname" x="262" y="240" text-anchor="middle" font-family="Jua,sans-serif" font-size="27" fill="#33202a">지은</text><text id="tagsub" x="262" y="262" text-anchor="middle" font-family="Gowun Dodum,sans-serif" font-size="15" fill="#33202a">님께</text></g></g>
+   <g id="tag"><path d="M226 158Q246 160 262 184" fill="none" stroke="#f4e3c0" stroke-width="3"/><g transform="rotate(9 262 184)"><path d="M214 206L262 180L310 206V272H214Z" fill="#4a0720" opacity=".3" transform="translate(5 6)"/><path d="M214 206L262 180L310 206V272H214Z" fill="#fffaf0"/><circle cx="262" cy="194" r="5" fill="#8f1730"/><text id="tagname" x="262" y="240" text-anchor="middle" font-family="Jua,sans-serif" font-size="27" fill="#33202a">소중한</text><text id="tagsub" x="262" y="262" text-anchor="middle" font-family="Gowun Dodum,sans-serif" font-size="15" fill="#33202a">당신께</text></g></g>
   </g>
  </svg></button>
  <p>매듭을 톡 눌러 풀어 보세요</p>
@@ -219,7 +219,7 @@ n:['2027년에는 웃을 일만 가득하고, 아프지 말고, 하고 싶은 �
 /* [5] 하늘에 뜨는 인사말 */
 const WISH={x:'메리 크리스마스',n:'새해 복 많이 받으세요'};
 /* [6] 예시 카드: t는 풍경(x 또는 n), to 받는 분, msg 편지, from 보내는 사람 */
-let card={t:'x',to:'지은',msg:TEXT.x[0],from:'민수'};
+let card={t:'x',to:'',msg:TEXT.x[0],from:''};
 
 /* 링크에 카드 내용을 담는다: 영문·숫자·하이픈만 사용 */
 const enc=c=>{const s=[c.t,c.to,c.from,c.msg].join('\u0001');let b='';for(let i=0;i<s.length;i++){const n=s.charCodeAt(i);b+=String.fromCharCode(n>>8,n&255)}return 'card-'+btoa(b).replace(/=/g,'').replace(/\+/g,'-0').replace(/\//g,'-1')};
