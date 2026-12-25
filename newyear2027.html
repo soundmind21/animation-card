@@ -247,8 +247,18 @@ readHash();addEventListener('resize',resize);resize();begin();document.fonts&&do
 /* 바로 공유하기: 휴대폰 공유창을 열고, 지원하지 않으면 링크를 복사 */
 {const bt=document.createElement('button');bt.id='share';bt.className='pri';bt.textContent='바로 공유하기';bt.style.cssText='width:100%;margin-bottom:8px';
 dlg.querySelector('.acts').before(bt);$('copy').className='sec';
-bt.onclick=async()=>{card=read();fill();if(!navigator.share)return $('copy').click();
- try{await navigator.share({title:'2027 새해 카드',text:(card.from?card.from+'님이 ':'')+'새해 카드를 보냈어요',url:makeLink()})}catch(e){if(e.name!=='AbortError')$('copy').click()}}}
+const ch=document.createElement('div');ch.id='ch';ch.hidden=true;ch.style.cssText='margin-bottom:8px';bt.after(ch);
+const item=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;if(/^https/.test(url)){a.target='_blank';a.rel='noopener'}
+ a.style.cssText='display:block;margin-bottom:8px;padding:13px;border-radius:999px;background:#f3ecec;color:#2a1418;text-align:center;text-decoration:none';ch.append(a)};
+function channels(){const u=makeLink(),t=(card.from?card.from+'님이 ':'')+'새해 카드를 보냈어요',e=encodeURIComponent,ua=navigator.userAgent;ch.textContent='';
+ if(/KAKAOTALK/i.test(ua)){item('카카오톡 등 앱 골라 보내기 (브라우저 열기)','kakaotalk://web/openExternal?url='+e(u+'&share=1'));}
+ item('텔레그램으로 보내기','https://t.me/share/url?url='+e(u)+'&text='+e(t));
+ item('문자로 보내기','sms:'+(/iPhone|iPad/.test(ua)?'&':'?')+'body='+e(t+' '+u));
+ ch.hidden=false;ch.scrollIntoView({block:'nearest'})}
+dlg.addEventListener('close',()=>ch.hidden=true);
+if(new URLSearchParams(location.search).has('share')){$('make').onclick();$('msgc').textContent='바로 공유하기를 누르고 보낼 앱을 고르세요.'}
+bt.onclick=async()=>{card=read();fill();if(!navigator.share)return channels();
+ try{await navigator.share({title:'2027 새해 카드',text:(card.from?card.from+'님이 ':'')+'새해 카드를 보냈어요',url:makeLink()})}catch(e){if(e.name!=='AbortError')channels()}}}
 
 window.film={pause(){paused=true},go(){begin();T=0},step,draw(){draw();ui()},score,rig,set(o){card=o;fill()},t:()=>T};
 }
