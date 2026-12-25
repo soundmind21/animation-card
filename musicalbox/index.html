@@ -7,6 +7,7 @@
   - 받침대 명판        : "겨울 마을, 2026" 검색
   - 버튼 색            : "--main:" 뒤의 색상 코드
   - 배경 색            : "#a3263a" (불 켜진 뒤 배경 가운데 색) 검색
+  - 선물하기 링크·광고 문구: id="gift" 검색
   - 음악               : "function score" 검색
   - 트리 불 켜지는 때   : "const TREE=" 검색 (초 단위)
 -->
@@ -53,6 +54,10 @@ body{background:#3a0a15}
 #letter #from{text-align:right;font:400 24px/1.2 var(--disp);min-height:0}
 #stamp{position:absolute;right:12px;top:10px;width:58px;height:68px}
 .acts{margin-top:14px}
+#gift{margin-top:10px;text-align:center}
+#gift a{display:inline-block;padding:5px 12px;font-size:14px;line-height:1.5;color:#a3142b;border:1px solid #d9c0c4;border-radius:16px;text-decoration:none}
+#gift a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#letter #gift small{display:block;margin-top:6px;font-size:11px;line-height:1.45;color:#6b4a52}
 @media (min-aspect-ratio:21/20){#letter{left:auto;margin:0;right:7vw;bottom:auto;top:50%;translate:0 -50%;width:min(430px,42vw)}#hello{top:4vh}#hello h1{font-size:40px}#hint{bottom:2vh}}
 @media (max-height:640px){#letter .in{padding:14px 16px 12px}#letter p{font-size:16px;line-height:1.55}#hello p{margin-top:2px}}
 </style>
@@ -62,7 +67,8 @@ body{background:#3a0a15}
 <section id="letter" data-in="11.9"><div class="in">
 <svg id="stamp" viewBox="0 0 72 84" aria-hidden="true"><path d="M4 4h64v76H4z" fill="#fff" stroke="#d9c6c6" stroke-width="3" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M9 9h54v66H9z" fill="#1c3f73"/><circle cx="48" cy="24" r="7" fill="#fff0c4"/><path d="M36 22l13 19h-6l11 15H18l11-15h-6z" fill="#1e7a5e"/><path d="M36 22l6 9q-6 5-12 0z" fill="#fff"/><path d="M9 60q27-12 54 0v15H9z" fill="#fff"/><g fill="none" stroke="#3c1620" stroke-opacity=".5" stroke-width="1.6"><circle cx="16" cy="62" r="17"/><circle cx="16" cy="62" r="12"/><path d="M33 56q6-4 12 0t12 0 12 0M33 63q6-4 12 0t12 0 12 0"/></g></svg>
 <h2 data-to>소중한 당신에게</h2><p id="body" data-in="13.1"></p><p class="big" data-in="14.5">메리 크리스마스!</p><p id="from" data-in="15.3"></p>
-<div class="acts" data-in="16.1"><button class="sec" id="again">다시 흔들기</button><button class="pri" id="make">나도 편지 쓰기</button></div></div></section>
+<div class="acts" data-in="16.1"><button class="sec" id="again">다시 흔들기</button><button class="pri" id="make">나도 편지 쓰기</button></div>
+<div id="gift" data-in="16.1"><a href="https://link.coupang.com/a/jK3Ozugkwu" target="_blank" rel="sponsored noopener noreferrer">선물하기</a><small>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</small></div></div></section>
 <button id="snd" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">나도 편지 쓰기</h2>
 <label class="f" for="fto">받는 사람<input type="text" id="fto" maxlength="30" placeholder="예: 지은, 김 과장님" autocomplete="off"></label>
