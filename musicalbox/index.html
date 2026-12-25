@@ -77,6 +77,7 @@ body{background:#3a0a15}
 <label><input type="radio" name="tone" id="t0" value="0" checked>모두(1)</label><label><input type="radio" name="tone" id="t4" value="4">모두(2)</label><label><input type="radio" name="tone" id="t1" value="1">친구</label><label><input type="radio" name="tone" id="t2" value="2">가족·연인</label><label><input type="radio" name="tone" id="t3" value="3">직장</label></div>
 <label class="f" for="ftxt">편지 내용 <span id="cnt"></span><textarea id="ftxt" rows="4" maxlength="90" placeholder="마음을 담아 적어보세요"></textarea></label>
 <div class="acts"><button class="sec" id="prev">미리 보기</button><button class="pri" id="copy">링크 복사</button></div>
+<button class="pri" id="share" style="width:100%;margin-top:8px">바로 공유하기</button>
 <p id="msgc" role="status"></p><input type="text" id="url" readonly hidden aria-label="카드 링크">
 <button class="sec" id="close" style="width:100%;margin-top:4px">닫기</button></dialog>
 <script>
@@ -124,8 +125,14 @@ document.querySelectorAll('[name=tone]').forEach(r=>r.onchange=()=>{$('ftxt').va
 $('make').onclick=()=>{$('fto').value=card.to;$('ffrom').value=card.from;$('t'+card.m).checked=true;$('ftxt').value=card.txt||MSG[card.m];count();$('msgc').textContent='';$('url').hidden=true;dlg.showModal()};
 $('close').onclick=()=>dlg.close();
 $('prev').onclick=()=>{card=read();fill();dlg.close();restart()};
-$('copy').onclick=async()=>{card=read();fill();const h=`c${card.m}-${enc(card.to)}-${enc(card.from)}${card.txt?'-'+enc(card.txt):''}`,u=LINK+'#'+h;$('url').value=u;$('url').hidden=false;
+function makeLink(){card=read();fill();return LINK+`#c${card.m}-${enc(card.to)}-${enc(card.from)}${card.txt?'-'+enc(card.txt):''}`}
+$('copy').onclick=async()=>{const u=makeLink();$('url').value=u;$('url').hidden=false;
  try{await navigator.clipboard.writeText(u);$('msgc').textContent='링크를 복사했어요. 카카오톡 대화창에 붙여넣으세요.'}catch(e){$('url').select();$('msgc').textContent='아래 주소를 길게 눌러 복사하세요.'}};
+/* 바로 공유하기: 기기의 공유창을 열고, 지원하지 않으면 링크를 복사 */
+const shareText=()=>(card.from?card.from+'님이 ':'')+'크리스마스 카드를 보냈어요';
+$('share').onclick=async()=>{const u=makeLink();
+ if(navigator.share)try{return await navigator.share({title:'크리스마스 카드',text:shareText(),url:u})}catch(e){if(e.name==='AbortError')return}
+ await $('copy').onclick();if($('msgc').textContent.startsWith('링크를'))$('msgc').textContent='이 화면에서는 공유창을 열 수 없어 링크를 복사했어요. 보낼 곳에 붙여넣으세요.'};
 addEventListener('hashchange',readHash);
 function restart(){begin();T=0;play()}
 let last=0,paused=false;
