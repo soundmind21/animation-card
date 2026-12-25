@@ -51,6 +51,10 @@ body{background:#0a1540}
 #gift{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:8px;border-radius:25px;background:linear-gradient(90deg,#ffd36b,#ffb52e);color:#4a1522;font-weight:600;text-decoration:none;box-shadow:0 4px 14px #7a2a2040}
 #gift:focus-visible{outline:3px solid #4a1522;outline-offset:2px}
 @media (min-aspect-ratio:21/20){#wish{top:7vh}#hello{top:6vh}}
+/* 아래 글자와 버튼은 캔버스에 그립니다(paint). 화면의 글자는 자리만 잡고 투명합니다 */
+.paint,.paint *{color:transparent!important}
+.paint.box{background:none!important;box-shadow:none!important}
+#hello,#hint,#wish,#btns{forced-color-adjust:none} /* Windows 고대비 모드에서도 원래 색 유지 */
 </style>
 <canvas id="cv" role="img" aria-label="산과 바다 위 밤하늘, 눈 덮인 언덕에 잠든 붉은 양. 누르면 불꽃이 올라갑니다"></canvas>
 <div id="hello" data-in="-1" data-out="0"><p>2026년의 마지막 밤</p><h1><span data-to>소중한 당신에게</span><br>새해를 띄웁니다</h1></div>
@@ -129,7 +133,24 @@ addEventListener('hashchange',readHash);
 function restart(){begin();T=0;play()}
 let last=0,paused=false;
 function step(dt){clock+=dt;if(T>=0)T+=dt;sim(dt)}
-function loop(n){if(!paused){step(Math.min(.05,(n-last)/1000||0));draw();ui()}last=n;requestAnimationFrame(loop)}
+/* ---- 글자와 버튼 그리기: 삼성 인터넷 등의 강제 다크 모드는 화면 글자색을 바꾸지만 캔버스는 바꾸지 않습니다. 색은 위 CSS 값을 그대로 씁니다 ---- */
+const inks=new Map(),painted=[...document.querySelectorAll('#hello p,#hello h1,#hint,#wish p,#wish h2,#ad,#btns button,#gift')].map(e=>{
+ [e,...e.querySelectorAll('*')].forEach(n=>inks.set(n,getComputedStyle(n).color));
+ const box=e.matches('button,a'),st=getComputedStyle(e);return{e,box,bg:box&&st.backgroundColor,r:box&&parseFloat(st.borderTopLeftRadius)}});
+// #body, #from 은 #wish p 에 들어 있고, 나중에 글자가 바뀌어도 p 의 색을 씁니다
+painted.forEach(o=>o.e.classList.add('paint',...(o.box?['box']:[])));
+function paint(){c.save();c.setTransform(D,0,0,D,0,0);c.textAlign='left';c.textBaseline='alphabetic';const range=document.createRange();
+ for(const {e,box,bg,r} of painted){let a=1;for(let n=e;n&&n!==document.body;n=n.parentElement)if(n.style.opacity!=='')a*=+n.style.opacity;
+  if(a<=.01)continue;c.globalAlpha=a;
+  if(box){const b=e.getBoundingClientRect();c.beginPath();c.roundRect(b.left,b.top,b.width,b.height,Math.min(r,b.height/2));
+   if(e.id==='gift'){c.fillStyle=lin(c,b.left,0,b.right,0,'#ffd36b','#ffb52e');c.shadowColor='#7a2a2040';c.shadowBlur=14*D;c.shadowOffsetY=4*D}else c.fillStyle=bg;
+   c.fill();c.shadowColor='transparent'}
+  const walk=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
+  for(let t;(t=walk.nextNode());){const st=getComputedStyle(t.parentElement);c.font=`${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;c.fillStyle=inks.get(t.parentElement);
+   const m=c.measureText('가'),up=m.fontBoundingBoxAscent,h=up+m.fontBoundingBoxDescent;let i=0;
+   for(const ch of t.data){range.setStart(t,i);i+=ch.length;range.setEnd(t,i);if(!ch.trim())continue;const q=range.getBoundingClientRect();c.fillText(ch,q.left,q.top+(q.height-h)/2+up)}}}
+ c.restore()}
+function loop(n){if(!paused){step(Math.min(.05,(n-last)/1000||0));draw();ui();paint()}last=n;requestAnimationFrame(loop)}
 const LINK=location.href.split(/[?#]/)[0];
 const MSG=['붉은 양처럼 포근하고 씩씩하게,\n2027년에는 웃을 일이\n해처럼 매일 떠오르길 바랍니다.','올해도 진짜 고생 많았어.\n2027년엔 더 자주 보고,\n더 많이 웃고, 더 잘 풀리자!','늘 곁에 있어 줘서 고마워요.\n2027년에도 아프지 말고\n우리 오래오래 행복해요.','지난 한 해 베풀어 주신 마음에 감사드립니다.\n2027년에도 건강하시고\n뜻하신 일 모두 이루시길 바랍니다.'];
 /* 밤 -> 새벽 -> 아침 색 */
@@ -260,6 +281,6 @@ if(new URLSearchParams(location.search).has('share')){$('make').onclick();$('msg
 bt.onclick=async()=>{card=read();fill();if(!navigator.share)return channels();
  try{await navigator.share({title:'2027 새해 카드',text:(card.from?card.from+'님이 ':'')+'새해 카드를 보냈어요',url:makeLink()})}catch(e){if(e.name!=='AbortError')channels()}}}
 
-window.film={pause(){paused=true},go(){begin();T=0},step,draw(){draw();ui()},score,rig,set(o){card=o;fill()},t:()=>T};
+window.film={pause(){paused=true},go(){begin();T=0},step,draw(){draw();ui();paint()},score,rig,set(o){card=o;fill()},t:()=>T};
 }
 </script></body></html>
