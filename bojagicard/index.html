@@ -201,10 +201,10 @@ fieldset{border:0;margin:0;padding:0}
  <svg id="pv" viewBox="20 20 360 360" role="img" aria-label="고른 풍경의 보자기 미리보기"><use href="#bundle"/></svg>
  <h2>누구에게 보낼까요?</h2>
  <fieldset><legend>카드 풍경</legend><div class="seg"><label for="t-x"><input type="radio" name="t" id="t-x" value="x" checked>크리스마스 밤</label><label for="t-n"><input type="radio" name="t" id="t-n" value="n">새해 해돋이</label></div></fieldset>
- <div><label for="to">받는 분 이름</label><input id="to" maxlength="8" placeholder="지은"></div>
+ <div><label for="to">받는 분 이름</label><input id="to" maxlength="8" placeholder="예: 아빠엄마, 선생님, 김 차장님…"></div>
  <div><label for="msg">편지<small>메시지 고르기 (골라서 고쳐 쓸 수 있어요)</small></label><textarea id="msg" maxlength="140"></textarea>
  <div class="tone"><button type="button" data-k="0">다정하게</button><button type="button" data-k="1">재밌게</button><button type="button" data-k="2">정중하게</button></div></div>
- <div><label for="from">보내는 사람</label><input id="from" maxlength="12" placeholder="민수"></div>
+ <div><label for="from">보내는 사람</label><input id="from" maxlength="12"></div>
  <div id="two"><button class="btn" type="submit">카드 링크 복사</button><p id="say" role="status"></p><input id="out" readonly aria-label="카드 링크" hidden><button class="txt" type="button" id="prev">먼저 열어 보기</button></div>
 </form></div>
 
@@ -307,8 +307,10 @@ const audio=()=>{try{ac??=new(window.AudioContext||window.webkitAudioContext)();
 let q=[];const later=(f,ms)=>q.push(setTimeout(f,still?0:ms));
 /* 받는 분 이름이 비어 있으면 '소중한 당신'으로 부른다 */
 const who=()=>card.to||'소중한 당신';
-const nameTag=v=>{$('tagsub').textContent=v?'님께':'당신께';v=v||'소중한';const n=$('tagname');n.textContent=v;n.setAttribute('font-size',Math.min(27,84/v.length))};
-const fill=()=>{skin(card.t);nameTag(card.to);$('hello').textContent=`${card.to?card.to+' 님께':'당신께'} 보자기 선물이 도착했어요`;$('world').className=card.t==='n'?'ny':'';$('wish').textContent=WISH[card.t];$('lto').textContent=`${who()}에게`;if(card.t&&/니다/.test(card.msg))$('lto').textContent=card.to?`${card.to} 님께`:`${who()}께`;$('lfrom').textContent=card.from?`${card.from} 보냄`:'';$('ltext').textContent=card.msg};
+/* 이름이 '님'으로 끝나면 '님'을 한 번 더 붙이지 않는다 */
+const hon=v=>/님$/.test(v);
+const nameTag=v=>{$('tagsub').textContent=v?(hon(v)?'께':'님께'):'당신께';v=v||'소중한';const n=$('tagname');n.textContent=v;n.setAttribute('font-size',Math.min(27,84/v.length))};
+const fill=()=>{skin(card.t);nameTag(card.to);$('hello').textContent=`${card.to?card.to+(hon(card.to)?'께':' 님께'):'당신께'} 보자기 선물이 도착했어요`;$('world').className=card.t==='n'?'ny':'';$('wish').textContent=WISH[card.t];$('lto').textContent=`${who()}에게`;if(card.t&&/니다/.test(card.msg))$('lto').textContent=card.to?`${card.to} 님께`:`${who()}께`;if(hon(card.to))$('lto').textContent=`${card.to}께`;$('lfrom').textContent=card.from?`${card.from} 보냄`:'';$('ltext').textContent=card.msg};
 const reset=()=>{q.forEach(clearTimeout);q=[];clearTimeout(tm);open=false;run=0;ni=0;name=[];spark=[];fill();$('gift').hidden=false;$('gift').classList.remove('pull');flaps.className='';$('letter').classList.remove('show');$('maker').hidden=true;$('world').inert=true;document.querySelectorAll('.house').forEach(h=>h.classList.remove('on'))};
 $('knot').onclick=()=>{if(open)return;open=true;audio();[0,4,7,12].forEach((m,i)=>setTimeout(()=>ping(m,.09),i*90));$('gift').classList.add('pull');
  document.fonts?.load?.('80px Jua',who()).catch(()=>{});
