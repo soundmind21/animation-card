@@ -58,7 +58,7 @@ body{background:#3a0a15}
 #gift a{display:inline-block;padding:5px 12px;font-size:14px;line-height:1.5;color:#a3142b;background:#fffdf6;border:2px solid #d4a73c;border-radius:18px;box-shadow:0 0 0 3px #f6e3a866,0 2px 8px #b8860b33;text-decoration:none}
 #gift a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 #letter #gift small{display:block;margin-top:6px;font-size:11px;line-height:1.45;color:#6b4a52}
-@media (min-aspect-ratio:21/20){#letter{left:auto;margin:0;right:7vw;bottom:auto;top:50%;translate:0 -50%;width:min(430px,42vw)}#hello{top:4vh}#hello h1{font-size:40px}#hint{bottom:2vh}}
+@media (min-aspect-ratio:21/20){#letter{left:calc(50% + min(45.7vw,24vh) + 32px - min(215px,21vw));margin:0;bottom:auto;top:50%;translate:0 -50%;width:min(430px,42vw)}#hello{top:4vh}#hello h1{font-size:40px}#hint{bottom:2vh}}
 @media (max-height:640px){#letter .in{padding:14px 16px 12px}#letter p{font-size:16px;line-height:1.55}#hello p{margin-top:2px}}
 </style>
 <canvas id="cv" role="img" aria-label="눈 내리는 마을이 담긴 스노우볼. 누르면 마을에 불이 켜집니다"></canvas>
@@ -73,6 +73,7 @@ body{background:#3a0a15}
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">나도 편지 쓰기</h2>
 <label class="f" for="fto">받는 사람<input type="text" id="fto" maxlength="30" placeholder="예: 지은, 김 과장님" autocomplete="off"></label>
 <label class="f" for="ffrom">보내는 사람<input type="text" id="ffrom" maxlength="30" placeholder="예: 민수" autocomplete="off"></label>
+<p style="margin:0 0 6px;font-size:14px">메시지 고르기 <span style="font-size:12px;color:#6b4a52">(골라서 고쳐 쓸 수 있어요)</span></p>
 <div class="tones" role="radiogroup" aria-label="예시 문구">
 <label><input type="radio" name="tone" id="t0" value="0" checked>모두(1)</label><label><input type="radio" name="tone" id="t4" value="4">모두(2)</label><label><input type="radio" name="tone" id="t1" value="1">친구</label><label><input type="radio" name="tone" id="t2" value="2">가족·연인</label><label><input type="radio" name="tone" id="t3" value="3">직장</label></div>
 <label class="f" for="ftxt">편지 내용 <span id="cnt"></span><textarea id="ftxt" rows="4" maxlength="90" placeholder="마음을 담아 적어보세요"></textarea></label>
@@ -232,7 +233,7 @@ function sleigh(g,x,y,a){g.save();g.translate(x,y);g.rotate(a);g.scale(.62,.62);
  g.restore()}
 function draw(){const t=Math.max(T,0),lit=T<0?0:seg(t,.6,3.6);c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
  // 카메라
- const zi=Math.hypot(W,H)/2/R*1.22,ze=wide?s*1.05:Math.min(s*.86,H*.235/R),gi=[W/2,H*(wide?.5:.51)],ge=wide?[W*.29,H*.46]:[W/2,H*.265];
+ const zi=Math.hypot(W,H)/2/R*1.22,ze=wide?s*1.05:Math.min(s*.86,H*.235/R),gi=[W/2,H*(wide?.5:.51)],ge=wide?[W/2-32-Math.min(215,W*.21),H*.46]:[W/2,H*.265];
  const a=T<0?0:seg(t,5.4-CUT,8.6-CUT),b=T<0?0:seg(t,11.4-CUT,14.2-CUT),still=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1,A=a*still;
  const zz=Math.exp(lerp(lerp(Math.log(s),Math.log(zi),A),Math.log(ze),b)),pan=lerp(-38,42,seg(t,7.4-CUT,11.4-CUT))*A;
  const gx=lerp(lerp(gi[0],W/2,A),ge[0],b),gy=lerp(lerp(gi[1],H/2+pan*zi,A),ge[1],b),inn=A*(1-b);
