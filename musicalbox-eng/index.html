@@ -123,18 +123,18 @@ document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspe
 const A='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const enc=t=>[...Array(t.length)].map((_,i)=>{const n=t.charCodeAt(i);return A[n/3844|0]+A[(n/62|0)%62]+A[n%62]}).join('');
 const dec=t=>(t.match(/.../g)||[]).map(q=>String.fromCharCode([...q].reduce((n,k)=>n*62+A.indexOf(k),0))).join('');
-let card={to:'',from:'',m:0,txt:''};
+let card={to:'',from:'',m:0,txt:''},mine=false;// mine: 이 화면에서 직접 쓴 카드인지
 const tidy=t=>t.replace(/\r/g,'').split('\n').map(l=>l.trim()).join('\n').replace(/\n{3,}/g,'\n\n').split('\n').slice(0,5).join('\n').slice(0,150).trim();
-function readHash(){const p=location.hash.slice(1).match(/^c([0-4])-([0-9a-zA-Z]*)-([0-9a-zA-Z]*)(?:-([0-9a-zA-Z]*))?$/);if(p)card={m:+p[1],to:dec(p[2]).slice(0,30),from:dec(p[3]).slice(0,30),txt:tidy(dec(p[4]||''))};fill()}
+function readHash(){const p=location.hash.slice(1).match(/^c([0-4])-([0-9a-zA-Z]*)-([0-9a-zA-Z]*)(?:-([0-9a-zA-Z]*))?$/);if(p)card={m:+p[1],to:dec(p[2]).slice(0,30),from:dec(p[3]).slice(0,30),txt:tidy(dec(p[4]||''))};if(p)mine=false;fill()}
 const addr=()=>card.to?'Dear '+card.to:'Dear you';
 function fill(){document.querySelectorAll('[data-to]').forEach(e=>e.textContent=addr());$('body').textContent=card.txt||MSG[card.m];$('from').textContent=card.from?'From '+card.from:'';}
 const dlg=$('dlg'),read=()=>({to:$('fto').value.trim(),from:$('ffrom').value.trim(),m:+document.querySelector('[name=tone]:checked').value,txt:MSG.includes(tidy($('ftxt').value))?'':tidy($('ftxt').value)});
 const count=()=>$('cnt').textContent=$('ftxt').value.length+'/150';$('ftxt').oninput=count;
 document.querySelectorAll('[name=tone]').forEach(r=>r.onchange=()=>{$('ftxt').value=MSG[r.value];count()});
-$('make').onclick=()=>{$('fto').value=card.to;$('ffrom').value=card.from;$('t'+card.m).checked=true;$('ftxt').value=card.txt||MSG[card.m];count();$('msgc').textContent='';$('url').hidden=true;dlg.showModal()};
+$('make').onclick=()=>{const v=mine?card:{to:'',from:'',m:0,txt:''};$('fto').value=v.to;$('ffrom').value=v.from;$('t'+v.m).checked=true;$('ftxt').value=v.txt||MSG[v.m];count();$('msgc').textContent='';$('url').hidden=true;dlg.showModal()};
 $('close').onclick=()=>dlg.close();
-$('prev').onclick=()=>{card=read();fill();dlg.close();restart()};
-function makeLink(){card=read();fill();return LINK+`#c${card.m}-${enc(card.to)}-${enc(card.from)}${card.txt?'-'+enc(card.txt):''}`}
+$('prev').onclick=()=>{card=read();mine=true;fill();dlg.close();restart()};
+function makeLink(){card=read();mine=true;fill();return LINK+`#c${card.m}-${enc(card.to)}-${enc(card.from)}${card.txt?'-'+enc(card.txt):''}`}
 $('copy').onclick=async()=>{const u=makeLink();$('url').value=u;$('url').hidden=false;
  try{await navigator.clipboard.writeText(u);$('msgc').textContent='Link copied. Paste it into any chat.'}catch(e){$('url').select();$('msgc').textContent='Press and hold the address below to copy it.'}};
 /* 바로 공유하기: 기기의 공유창을 열고, 지원하지 않으면 링크를 복사 */
