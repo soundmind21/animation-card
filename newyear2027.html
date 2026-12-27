@@ -64,7 +64,7 @@ body{background:#0a1540}
 #hello,#hint,#quick,#wish,#btns{forced-color-adjust:none} /* Windows 고대비 모드에서도 원래 색 유지 */
 </style>
 <canvas id="cv" role="img" aria-label="산과 바다 위 밤하늘, 눈 덮인 언덕에 잠든 붉은 양. 누르면 불꽃이 올라갑니다"></canvas>
-<div id="hello" data-in="-1" data-out="0"><p>2026년의 마무리</p><h1><span data-to>소중한 당신에게</span><br>새해인사를 전합니다</h1></div>
+<div id="hello" data-in="-1" data-out="0"><p>붉은 양의 해, 2027</p><h1><span data-to>소중한 당신에게</span><br>새해인사를 전합니다</h1></div>
 <div id="hint" data-in="-1" data-out="0">밤하늘을 톡 눌러, 불꽃을 쏘아 올리세요</div>
 <div id="quick" data-in="-1" data-out="0"><button id="skip">바로 내용만 보기</button><button id="write">나도 편지 쓰기</button></div>
 <section id="wish"><p class="to" data-to data-in="13">소중한 당신에게</p><h2 data-in="13.5">새해 복 많이 받으세요</h2><p id="body" data-in="14.6"></p><p id="from" data-in="15.8"></p></section>
@@ -75,11 +75,11 @@ body{background:#0a1540}
 <p id="ad">[새해 선물 보기] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <button id="snd" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">나도 편지 쓰기</h2>
-<label class="f" for="fto">받는 사람<input type="text" id="fto" maxlength="20" placeholder="예: 지은, 김 과장님" autocomplete="off"></label>
-<label class="f" for="ffrom">보내는 사람<input type="text" id="ffrom" maxlength="20" placeholder="예: 민수" autocomplete="off"></label>
+<label class="f" for="fto">받는 사람<input type="text" id="fto" maxlength="20" placeholder="소중한 당신" autocomplete="off"></label>
+<label class="f" for="ffrom">보내는 사람<input type="text" id="ffrom" maxlength="20" autocomplete="off"></label>
 <div style="margin:0 0 6px;font-size:12.5px">메시지 고르기 <span style="opacity:.65">(골라서 고쳐 쓸 수 있어요)</span></div>
 <div class="tones" role="radiogroup" aria-label="예시 문구">
-<label><input type="radio" name="tone" id="t0" value="0" checked>모두에게</label><label><input type="radio" name="tone" id="t1" value="1">친구</label><label><input type="radio" name="tone" id="t2" value="2">가족·연인</label><label><input type="radio" name="tone" id="t3" value="3">직장</label></div>
+<label><input type="radio" name="tone" id="t3" value="3">정중하게</label><label><input type="radio" name="tone" id="t0" value="0" checked>힘차게</label><label><input type="radio" name="tone" id="t1" value="1">친구</label><label><input type="radio" name="tone" id="t2" value="2">가족·연인</label></div>
 <label class="f" for="ftxt">편지 내용 <span id="cnt"></span><textarea id="ftxt" rows="4" maxlength="90" placeholder="마음을 담아 적어보세요"></textarea></label>
 <div class="acts"><button class="sec" id="prev">미리 보기</button><button class="pri" id="copy">링크 복사</button></div>
 <p id="msgc" role="status"></p><input type="text" id="url" readonly hidden aria-label="카드 링크">
@@ -135,15 +135,16 @@ const tidy=t=>t.replace(/\r/g,'').split('\n').map(l=>l.trim()).join('\n').replac
 const OWN=/^https?:$/.test(location.protocol)&&self===top;
 function makeLink(){if(!OWN)return `${LINK}#c${card.m}-${enc(card.to)}-${enc(card.from)}${card.txt?'-'+enc(card.txt):''}`;
  const q=new URLSearchParams();if(card.from)q.set('sender',card.from);if(card.to)q.set('receiver',card.to);if(card.txt)q.set('message',card.txt);else q.set('type',card.m);return location.origin+location.pathname+'?'+q}
+const CODE=/^c([0-3])-([0-9a-zA-Z]*)-([0-9a-zA-Z]*)(?:-([0-9a-zA-Z]*))?$/;
 function readHash(){const g=new URLSearchParams(location.search);if(['sender','receiver','message','type'].some(k=>g.has(k)))card={to:(g.get('receiver')||'').trim().slice(0,20),from:(g.get('sender')||'').trim().slice(0,20),m:/^[0-3]$/.test(g.get('type'))?+g.get('type'):0,txt:tidy(g.get('message')||'')};
- const p=location.hash.slice(1).match(/^c([0-3])-([0-9a-zA-Z]*)-([0-9a-zA-Z]*)(?:-([0-9a-zA-Z]*))?$/);if(p)card={m:+p[1],to:dec(p[2]).slice(0,20),from:dec(p[3]).slice(0,20),txt:tidy(dec(p[4]||''))};fill()}
+ const p=(g.get('share')||'').length>1?g.get('share').match(CODE):location.hash.slice(1).match(CODE);if(p)card={m:+p[1],to:dec(p[2]).slice(0,20),from:dec(p[3]).slice(0,20),txt:tidy(dec(p[4]||''))};fill()}
 const addr=()=>card.to?card.to+(/님$/.test(card.to)?'께':'에게'):'소중한 당신에게';
 function fill(){document.querySelectorAll('[data-to]').forEach(e=>e.textContent=addr());$('body').textContent=card.txt||MSG[card.m];$('from').textContent=card.from?card.from+' 드림':'';}
 const dlg=$('dlg'),read=()=>({to:$('fto').value.trim(),from:$('ffrom').value.trim(),m:+document.querySelector('[name=tone]:checked').value,txt:MSG.includes(tidy($('ftxt').value))?'':tidy($('ftxt').value)});
 const count=()=>$('cnt').textContent=$('ftxt').value.length+'/90';$('ftxt').oninput=count;
 document.querySelectorAll('[name=tone]').forEach(r=>r.onchange=()=>{$('ftxt').value=MSG[r.value];count()});
 // 편지 쓰기 칸은 받은 카드와 상관없이 비어서 시작하고, 직접 쓴 내용은 창을 닫거나 미리 본 뒤에도 그대로 둡니다
-function load(v){$('fto').value=v.to;$('ffrom').value=v.from;document.querySelectorAll('[name=tone]')[v.m].checked=true;$('ftxt').value=v.txt||MSG[v.m];count()}
+function load(v){$('fto').value=v.to;$('ffrom').value=v.from;$('t'+v.m).checked=true;$('ftxt').value=v.txt||MSG[v.m];count()}
 $('make').onclick=()=>{$('msgc').textContent='';$('url').hidden=true;dlg.showModal()};
 $('close').onclick=()=>dlg.close();
 $('prev').onclick=()=>{card=read();fill();dlg.close();restart()};
@@ -290,19 +291,21 @@ $('skip').onclick=skip;$('write').onclick=()=>$('make').onclick();
 $('again').onclick=()=>{begin();T=-1;if(ac){ac.close();ac=null}};
 addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&T<0&&!dlg.open&&!e.target.closest('button'))restart()});
 load(card);readHash();addEventListener('resize',resize);resize();begin();document.fonts&&document.fonts.load("300px 'Jua'",'2027').then(()=>{pt={}});document.fonts&&document.fonts.ready.then(place);requestAnimationFrame(loop);
-/* 바로 공유하기: 휴대폰 공유창을 열고, 지원하지 않으면 링크를 복사 */
-{const bt=document.createElement('button');bt.id='share';bt.className='pri';bt.textContent='바로 공유하기';bt.style.cssText='width:100%;margin-bottom:8px';
-dlg.querySelector('.acts').before(bt);$('copy').className='sec';
-const ch=document.createElement('div');ch.id='ch';ch.hidden=true;ch.style.cssText='margin-bottom:8px';bt.after(ch);
-const item=(label,url)=>{const a=document.createElement('a');a.textContent=label;a.href=url;if(/^https/.test(url)){a.target='_blank';a.rel='noopener'}
+/* 앱으로 공유: 휴대폰 공유창을 열고, 지원하지 않으면 링크를 복사 */
+{const bt=document.createElement('button');bt.id='share';bt.className='pri';bt.textContent='앱으로 공유';
+const cp=$('copy');dlg.querySelector('.acts').before(cp);dlg.querySelector('.acts').append(bt);bt.className=cp.className='';
+cp.textContent='링크 바로 공유';cp.className='pri';cp.style.cssText='width:100%;margin-bottom:8px';bt.className='sec';
+const ch=document.createElement('div');ch.id='ch';ch.hidden=true;ch.style.cssText='margin-top:8px';dlg.querySelector('.acts').after(ch);
+const item=(label,make)=>{const a=document.createElement('a');a.textContent=label;const url=a.href=make();a.onclick=()=>{card=read();fill();a.href=make()};if(/^https/.test(url)){a.target='_blank';a.rel='noopener'}
  a.style.cssText='display:block;margin-bottom:8px;padding:13px;border-radius:999px;background:#f3ecec;color:#2a1418;text-align:center;text-decoration:none';ch.append(a)};
-function channels(){const u=makeLink(),t=(card.from?card.from+'님이 ':'')+'새해 카드를 보냈어요',e=encodeURIComponent,ua=navigator.userAgent;ch.textContent='';
- if(/KAKAOTALK/i.test(ua)){item('카카오톡 등 앱 골라 보내기 (브라우저 열기)','kakaotalk://web/openExternal?url='+e(u+'&share=1'));}
- item('텔레그램으로 보내기','https://t.me/share/url?url='+e(u)+'&text='+e(t));
- item('문자로 보내기','sms:'+(/iPhone|iPad/.test(ua)?'&':'?')+'body='+e(t+' '+u));
+function channels(){const t=()=>(card.from?card.from+'님이 ':'')+'새해 카드를 보냈어요',e=encodeURIComponent,ua=navigator.userAgent;ch.textContent='';
+ // 카카오톡이 주소를 넘기며 한글을 깨뜨리지 않도록, 영문과 숫자로만 된 형식(share=c…)에 담습니다
+ if(/KAKAOTALK/i.test(ua))item('카카오톡 등 앱 골라 보내기 (브라우저 열기)',()=>'kakaotalk://web/openExternal?url='+e(`${LINK}?share=c${card.m}-${enc(card.to)}-${enc(card.from)}-${enc(card.txt||'')}`));
+ item('텔레그램으로 보내기',()=>'https://t.me/share/url?url='+e(makeLink())+'&text='+e(t()));
+ item('문자로 보내기',()=>'sms:'+(/iPhone|iPad/.test(ua)?'&':'?')+'body='+e(t()+' '+makeLink()));
  ch.hidden=false;ch.scrollIntoView({block:'nearest'})}
 dlg.addEventListener('close',()=>ch.hidden=true);
-if(new URLSearchParams(location.search).has('share')){load(card);$('make').onclick();$('msgc').textContent='바로 공유하기를 누르고 보낼 앱을 고르세요.'}
+if(new URLSearchParams(location.search).has('share')){load(card);$('make').onclick();$('msgc').textContent='앱으로 공유를 누르고 보낼 앱을 고르세요.'}
 bt.onclick=async()=>{card=read();fill();if(!navigator.share)return channels();
  try{await navigator.share({title:'2027 새해 카드',text:(card.from?card.from+'님이 ':'')+'새해 카드를 보냈어요',url:makeLink()})}catch(e){if(e.name!=='AbortError')channels()}}}
 
