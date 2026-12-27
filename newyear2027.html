@@ -52,7 +52,7 @@ body{background:#0a1540}
 #wish .to{font-size:18px;margin:0 0 6px}
 #body{margin:0;font-size:clamp(16px,2.4vh,19px);line-height:1.7;white-space:pre-line}
 #from{margin:min(1.4vh,12px) 0 0;font-weight:600}
-#btns{position:fixed;inset:auto 16px max(16px,2vh);max-width:400px;margin:auto}
+#btns{position:fixed;inset:auto 16px max(56px,9vh);max-width:400px;margin:auto}
 #btns .sec{background:#fffaf4}
 #ad{text-wrap:balance;margin:6px 0 0;text-align:center;font-size:10.5px;line-height:1.4;letter-spacing:-.02em;color:#5a3a40}
 #gift{display:flex;align-items:center;justify-content:center;min-height:40px;font-size:14px;margin-top:8px;border-radius:25px;background:linear-gradient(90deg,#fff1cf,#ffe6b3);color:#4a1522;font-weight:600;text-decoration:none;box-shadow:0 2px 8px #7a2a2024}
@@ -71,8 +71,8 @@ body{background:#0a1540}
 <div id="btns" data-in="16.8">
 <!-- 쿠팡 파트너스: 주소를 바꾸려면 href 를 고치세요. 아래 수수료 안내 문구는 지우면 안 됩니다. -->
 <div class="acts"><button class="sec" id="again">처음부터 보기</button><button class="pri" id="make">나도 편지 쓰기</button></div>
-<a id="gift" href="https://link.coupang.com/a/jKZA23CXf2" target="_blank" rel="sponsored noopener">🎁 새해 선물 보기</a>
-<p id="ad">[새해 선물 보기] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
+<a id="gift" hidden href="https://link.coupang.com/a/jKZA23CXf2" target="_blank" rel="sponsored noopener">🎁 새해 선물 보기</a>
+<p id="ad" hidden>[새해 선물 보기] 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></div>
 <button id="snd" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh">나도 편지 쓰기</h2>
 <label class="f" for="fto">받는 사람<input type="text" id="fto" maxlength="20" placeholder="기본값: 소중한 당신" autocomplete="off"></label>
@@ -164,7 +164,7 @@ const inks=new Map(),painted=[...document.querySelectorAll('#hello p,#hello h1,#
 painted.forEach(o=>o.e.classList.add('paint',...(o.box?['box']:[])));
 function paint(){c.save();c.setTransform(D,0,0,D,0,0);c.textAlign='left';c.textBaseline='alphabetic';const range=document.createRange();
  for(const {e,box,bg,r} of painted){let a=1;for(let n=e;n&&n!==document.body;n=n.parentElement)if(n.style.opacity!=='')a*=+n.style.opacity;
-  if(a<=.01)continue;c.globalAlpha=a;
+  if(a<=.01||e.hidden)continue;c.globalAlpha=a;
   if(box){const b=e.getBoundingClientRect();c.beginPath();c.roundRect(b.left,b.top,b.width,b.height,Math.min(r,b.height/2));
    if(e.id==='gift'){c.fillStyle=lin(c,b.left,0,b.right,0,'#fff1cf','#ffe6b3');c.shadowColor='#7a2a2024';c.shadowBlur=8*D;c.shadowOffsetY=2*D}else c.fillStyle=bg;
    c.fill();c.shadowColor='transparent'}
